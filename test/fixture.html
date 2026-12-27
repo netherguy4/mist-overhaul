@@ -1,9 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><style>pre { white-space: pre-wrap; }</style><title>Mist Overhaul — проверка юзерскрипта</title>
-<!-- Отдать по http (на file:// не поедет <script src>) и открыть с новым
-     query-параметром, иначе браузер подсунет закешированный скрипт.
-     Ждать все PASS; первый прогон качает ~54 МБ, дальше берёт из хранилища. -->
-<script>document.write('<script src="../mist-overhaul.user.js?cb=' + encodeURIComponent(location.search) + '"><\/script>');</script>
-
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><style>pre { white-space: pre-wrap; }</style><title>Mist Overhaul — проверка портретов</title>
 <div id="host"></div>
 <pre id="out">…</pre>
 
@@ -21,8 +16,6 @@ const check = (label, ok) => {
 const el = () => host.firstElementChild;
 const css = p => getComputedStyle(el())[p];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-// подмена асинхронная и ждёт хранилище, а его в это же время набивает
-// предзагрузка — на холодном прогоне это дольше секунды, поэтому не пауза
 const until = async cond => {
   for (let i = 0; i < 100 && !cond(); i++) await sleep(100);
   return cond();
@@ -74,7 +67,6 @@ const until = async cond => {
   check('смена персонажа подхвачена', await until(() =>
         el().dataset.mistOverhaul === 'corvin'
         && el().querySelector('video.mist-overhaul') !== video
-        // адрес бывает и blob: из хранилища, и прямой с зеркала — важны два слоя
         && css('backgroundImage').split(/,(?=\s*url)/).length === 2));
 
   put('gorkonia');                    // новый персонаж и его анимация
@@ -97,7 +89,7 @@ const until = async cond => {
     field.querySelector('video')?.dataset.npc === 'ghost_simon_kornish'));
   field.style.backgroundImage = 'url(https://i.mist-game.ru//units/m/298.jpg?v=41)';
   check('перезапись фона того же противника сохраняет один видеослой', await until(() =>
-    field.querySelectorAll('video').length === 1 && field.style.backgroundImage.includes('blob:')));
+    field.querySelectorAll('video').length === 1 && field.style.backgroundImage.includes('chrome-extension:')));
   field.style.backgroundImage = 'url(https://i.mist-game.ru/npc/corvin.jpg)';
   await Promise.resolve();
   field.style.backgroundImage = 'url(https://i.mist-game.ru//units/m/999999.jpg)';
@@ -125,13 +117,6 @@ const until = async cond => {
       field.querySelector('video')?.dataset.npc === name));
   }
 
-  // портреты должны лечь в хранилище сами, без встречи с персонажем
-  let n = 0;
-  for (let i = 0; i < 90 && n < 46; i++) {
-    await sleep(2000);
-    n = (await (await caches.open('mist-overhaul')).keys()).length;
-    out.textContent = log.join('\n') + `\n… в хранилище ${n} из 46`;
-  }
-  check(`предзагрузка всех файлов портретов (в хранилище ${n})`, n >= 46);
+  out.dataset.done = '';
 })();
 </script>

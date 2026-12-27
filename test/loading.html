@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Mist Overhaul — проверка экранов загрузки</title>
+<link rel="stylesheet" href="https://i.mist-game.ru/css_v4/compile/style.min.v1.css">
+<style>html, body { height: 100%; margin: 0; background: #000; } #game { position: fixed; bottom: 0; width: 100%; }</style>
+<body>
+<script>
+const params = new URLSearchParams(location.search);
+document.write(`<table id="preloader" class="${params.has('regular') ? '' : 'pbg_new_year'}"><tbody><tr>
+  <td class="sf">&nbsp;</td>
+  <td class="prc"><div id="logo"><a id="pr_site_link"></a><div id="pr_login">Загрузка…</div>
+    <div id="loading" style="display:block"><div class="sf"></div><div id="loadst" style="width:100px"></div></div></div></td>
+  <td class="sf">&nbsp;</td></tr></tbody></table>`);
+</script>
+<table id="game"><tbody><tr><td id="control"><table class="w100"><tbody><tr>
+  <td id="leftbtns"><div class="cbtn bsound nb"></div><div class="cbtn babc nb"></div><div class="cbtn bclear nb"></div><div class="cbtn bprivate nb"></div><div class="cbtn bcensore"></div></td>
+  <td id="chatinput"><input id="ist" type="text"></td></tr></tbody></table></td></tr></tbody></table>
+</body>
+</html>

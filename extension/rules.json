@@ -5,7 +5,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/bride_amalia_milton_8thmarch.202b834c.webm"
+        "extensionPath": "/npc/3x/bride_amalia_milton_8thmarch.202b834c.webp"
       }
     },
     "condition": {
@@ -21,7 +21,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/bride_amalia_milton_8thmarch.202b834c.webm"
+        "extensionPath": "/npc/3x/bride_amalia_milton_8thmarch.202b834c.webp"
       }
     },
     "condition": {
@@ -37,7 +37,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/caravaneer.6e911852.webm"
+        "extensionPath": "/npc/3x/caravaneer.6e911852.webp"
       }
     },
     "condition": {
@@ -53,7 +53,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/corvin.b8778f58.webm"
+        "extensionPath": "/npc/3x/corvin.b8778f58.webp"
       }
     },
     "condition": {
@@ -69,7 +69,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/cpt_tirim_mormont.5163d0da.webm"
+        "extensionPath": "/npc/3x/cpt_tirim_mormont.5163d0da.webp"
       }
     },
     "condition": {
@@ -85,7 +85,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/demandred.02c5b758.webm"
+        "extensionPath": "/npc/3x/demandred.02c5b758.webp"
       }
     },
     "condition": {
@@ -101,7 +101,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/ghost_boss_traun.334721b4.webm"
+        "extensionPath": "/npc/3x/ghost_boss_traun.334721b4.webp"
       }
     },
     "condition": {
@@ -117,7 +117,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/ghost_simon_kornish.c2b4b696.webm"
+        "extensionPath": "/npc/3x/ghost_simon_kornish.c2b4b696.webp"
       }
     },
     "condition": {
@@ -133,7 +133,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/gorkonia.90fd7a3b.webm"
+        "extensionPath": "/npc/3x/gorkonia.90fd7a3b.webp"
       }
     },
     "condition": {
@@ -149,7 +149,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/guild_violett_tari.d68275f1.webm"
+        "extensionPath": "/npc/3x/guild_violett_tari.d68275f1.webp"
       }
     },
     "condition": {
@@ -165,7 +165,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/ifrit.c1e307f4.webm"
+        "extensionPath": "/npc/3x/ifrit.c1e307f4.webp"
       }
     },
     "condition": {
@@ -181,7 +181,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/indiana_lester.bfe423ec.webm"
+        "extensionPath": "/npc/3x/indiana_lester.bfe423ec.webp"
       }
     },
     "condition": {
@@ -197,7 +197,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/innkeeper.bcfeed9b.webm"
+        "extensionPath": "/npc/3x/innkeeper.bcfeed9b.webp"
       }
     },
     "condition": {
@@ -213,7 +213,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/lumberjack.afb44538.webm"
+        "extensionPath": "/npc/3x/lumberjack.afb44538.webp"
       }
     },
     "condition": {
@@ -229,7 +229,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/oracle.96411739.webm"
+        "extensionPath": "/npc/3x/oracle.96411739.webp"
       }
     },
     "condition": {
@@ -245,7 +245,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/overseas_koitira.eadce047.webm"
+        "extensionPath": "/npc/3x/overseas_koitira.eadce047.webp"
       }
     },
     "condition": {
@@ -261,7 +261,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/poacher_vargo.de774094.webm"
+        "extensionPath": "/npc/3x/poacher_vargo.de774094.webp"
       }
     },
     "condition": {
@@ -277,7 +277,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/postman.0ba5b680.webm"
+        "extensionPath": "/npc/3x/postman.0ba5b680.webp"
       }
     },
     "condition": {
@@ -293,7 +293,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/prisoner_toivo_beilish.75ae55b1.webm"
+        "extensionPath": "/npc/3x/prisoner_toivo_beilish.75ae55b1.webp"
       }
     },
     "condition": {
@@ -309,7 +309,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/rogue_boss_eshtar.b06000b6.webm"
+        "extensionPath": "/npc/3x/rogue_boss_eshtar.b06000b6.webp"
       }
     },
     "condition": {
@@ -325,7 +325,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/rogue_brun.0bb338f4.webm"
+        "extensionPath": "/npc/3x/rogue_brun.0bb338f4.webp"
       }
     },
     "condition": {
@@ -341,7 +341,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/rogue_girl_deina.b7001e6f.webm"
+        "extensionPath": "/npc/3x/rogue_girl_deina.b7001e6f.webp"
       }
     },
     "condition": {
@@ -357,7 +357,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/scientist_arvin_pottery_jr.97e6288a.webm"
+        "extensionPath": "/npc/3x/scientist_arvin_pottery_jr.97e6288a.webp"
       }
     },
     "condition": {
@@ -373,7 +373,7 @@
     "action": {
       "type": "redirect",
       "redirect": {
-        "extensionPath": "/npc/3x/white_mage.69c642c6.webm"
+        "extensionPath": "/npc/3x/white_mage.69c642c6.webp"
       }
     },
     "condition": {

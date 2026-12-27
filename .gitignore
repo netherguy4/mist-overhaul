@@ -4,3 +4,4 @@ work/
 gif/
 .playwright-cli/
 .mirror/
+dist/

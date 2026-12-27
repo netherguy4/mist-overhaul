@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Видео NPC -> бесшовно зациклённая анимация VP9 + ссылки для юзерскрипта.
+"""Видео NPC -> бесшовно зациклённая анимация VP9 + расширение.
 
 Генератор отдаёт 9:16 двумя способами. Если портрет целиком, а сверху и снизу
 чёрные поля, они срезаются — получается кадрирование оригинала. Если это
@@ -11,27 +11,29 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import time
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "Mist characters"
-EXT_NPC = ROOT / "extension" / "npc"
+EXTENSION = ROOT / "extension"
+EXT_NPC = EXTENSION / "npc"
+DIST = ROOT / "dist"
 
-REPO = "netherguy4/mist-overhaul"
-
-# Откуда Tampermonkey заберёт портреты при установке и обновлении скрипта.
-# Дальше они живут у него локально, в игру за ними никто не ходит.
-#
-# В имени файла лежит хеш его содержимого, поэтому адрес самоинвалидируется:
-# поменялась картинка — поменялось имя, и мимо любого кеша приходит новая.
-# Не поменялась — адрес прежний, и качать нечего. Ветка тут безопасна: под
-# одним и тем же адресом никогда не окажется другое содержимое.
-#
-# В скрипт идут только пути: хостов несколько (см. HOSTS в юзерскрипте), и он
-# перебирает их сам, потому что из РФ доступны не все.
+FIREFOX = {
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "mist-overhaul@templars-clan.online",
+            "strict_min_version": "142.0",
+            "data_collection_permissions": {"required": ["none"]},
+        },
+    },
+}
 
 # Игровая рамка портрета — 181x267 CSS-пикселей. Отдаём три размера и выбираем
 # по devicePixelRatio: на обычном экране 3x пришлось бы ужимать втрое, и фильтр
@@ -46,6 +48,141 @@ BAR = 10             # яркость, ниже которой строка ка
 # у Амалии обычный /npc/bride_amalia_milton.jpg и праздничный _8thmarch, а
 # отдельного видео у обычной нет — оба адреса ведут на праздничную анимацию.
 ALIASES = {"bride_amalia_milton": "bride_amalia_milton_8thmarch"}
+
+
+LOADING_SRC = ROOT / "Loading screens"
+REGULAR_SCREEN = '#preloader:not([class*="pbg_"])'
+LOADING_SEASONS = {
+    "new_year": {
+        "selector": "#preloader.pbg_new_year",
+        "screens": {
+            "guardians": {"title": "Дед Мороз и Снегурочка", "anchor": 0.55, "fade": False},
+            "counter": {"title": "Новогодний прилавок", "anchor": 0.77, "fade": False},
+            "months": {"title": "Зимние месяцы", "anchor": 0.82, "fade": False},
+            "carnival": {"title": "Карнавальный бой", "anchor": 0.76, "fade": False},
+            "baubles": {"title": "Снежки у ёлки", "anchor": 0.78, "fade": False},
+            "revellers": {"title": "Гуляка на арене", "anchor": 0.82, "fade": False},
+            "ice_hall": {"title": "Ледяной чертог", "anchor": 0.65, "fade": True},
+            "town": {"title": "Кот на подоконнике", "anchor": 0.72, "fade": False},
+            "snow_market": {"title": "Снегурочка на площади", "anchor": 0.82, "fade": False,
+                            "explicit": True},
+            "snow_hall": {"title": "Снегурочка на карнавале", "anchor": 0.84, "fade": False,
+                          "explicit": True},
+            "snow_gate": {"title": "Огни Белонга", "anchor": 0.82, "fade": False, "explicit": True},
+        },
+    },
+    "regular": {
+        "selector": REGULAR_SCREEN,
+        "screens": {
+            "trio": {"title": "Троица", "anchor": 0.6, "fade": False},
+            "belong": {"title": "Новый Белонг", "anchor": 0.76, "fade": False},
+            "arena": {"title": "Призыв Тени", "anchor": 0.78, "fade": False},
+            "war": {"title": "Война Гордыни", "anchor": 0.74, "fade": False},
+            "tunnel": {"title": "Забытый тоннель", "anchor": 0.81, "fade": False},
+            "caravan": {"title": "Караван", "anchor": 0.82, "fade": False},
+            "inn": {"title": "Таверна Белонга", "anchor": 0.81, "fade": False},
+            "ark": {"title": "Ковчег Созидания", "anchor": 0.8, "fade": False},
+            "mist_scout": {"title": "Разведчица Ордена Тумана", "anchor": 0.82, "fade": False,
+                           "explicit": True},
+            "phoenix_warrior": {"title": "Воительница Феникса", "anchor": 0.82, "fade": False,
+                                "explicit": True},
+            "ziyat_corsair": {"title": "Корсарка Зията", "anchor": 0.84, "fade": False,
+                              "explicit": True},
+        },
+    },
+    "halloween": {
+        "selector": REGULAR_SCREEN,
+        "title": "Хэллоуин",
+        "from": "10-30",
+        "to": "11-01",
+        "screens": {
+            "halloween_trio": {"title": "Проклятая Троица", "anchor": 0.8, "fade": "top"},
+            "halloween_bell": {"title": "Полночь в Белонге", "anchor": 0.8, "fade": False},
+            "halloween_shadows": {"title": "Восстание Теней", "anchor": 0.8, "fade": False},
+            "halloween_tunnel": {"title": "Проклятие кристалла", "anchor": 0.8, "fade": False},
+            "halloween_inn": {"title": "Пир призраков", "anchor": 0.82, "fade": False},
+            "halloween_caravan": {"title": "Призрачный караван", "anchor": 0.8, "fade": False},
+            "halloween_witch": {"title": "Ведьма Ордена Тумана", "anchor": 0.8, "fade": False, "explicit": True},
+            "halloween_vampire": {"title": "Вампирша Зията", "anchor": 0.8, "fade": "top", "explicit": True},
+            "halloween_demon": {"title": "Демонесса Феникса", "anchor": 0.8, "fade": False, "explicit": True},
+        },
+    },
+    "birthday": {
+        "selector": REGULAR_SCREEN,
+        "title": "День рождения Mist",
+        "from": "07-16",
+        "to": "07-18",
+        "screens": {
+            "birthday_trio": {"title": "Праздничная Троица", "anchor": 0.8, "fade": False},
+            "birthday_bell": {"title": "Первый звон", "anchor": 0.8, "fade": False},
+            "birthday_peace": {"title": "Союз четырёх городов", "anchor": 0.8, "fade": False},
+            "birthday_champion": {"title": "Чемпион Белонга", "anchor": 0.8, "fade": False},
+            "birthday_feast": {"title": "Именинный торт", "anchor": 0.8, "fade": False},
+            "birthday_salute": {"title": "Возрождение Феникса", "anchor": 0.8, "fade": False},
+            "birthday_mist": {"title": "Маскарад Ордена Тумана", "anchor": 0.8, "fade": False, "explicit": True},
+            "birthday_ziyat": {"title": "Праздничная регата Зията", "anchor": 0.84, "fade": "top", "explicit": True},
+            "birthday_phoenix": {"title": "Огненный танец Феникса", "anchor": 0.83, "fade": False, "explicit": True},
+        },
+    },
+    "valentine": {
+        "selector": REGULAR_SCREEN,
+        "title": "День влюблённых",
+        "from": "02-11",
+        "to": "02-14",
+        "screens": {
+            "valentine_guardians": {"title": "Стражи клятвы", "anchor": 0.82, "fade": False},
+            "valentine_walls": {"title": "Свидание в Белонге", "anchor": 0.8, "fade": False},
+            "valentine_ball": {"title": "Бал влюблённых", "anchor": 0.8, "fade": False},
+            "valentine_rings": {"title": "Два кольца", "anchor": 0.8, "fade": False},
+            "valentine_archer": {"title": "Стрела любви", "anchor": 0.82, "fade": "top", "explicit": True},
+            "valentine_love": {"title": "Богиня любви", "anchor": 0.8, "fade": False, "explicit": True},
+            "valentine_ziyat": {"title": "Письмо из Зията", "anchor": 0.8, "fade": False, "explicit": True},
+        },
+    },
+    "march8": {
+        "selector": REGULAR_SCREEN,
+        "title": "8 Марта",
+        "from": "03-08",
+        "to": "03-10",
+        "screens": {
+            "march8_sisters": {"title": "Защитницы Белонга", "anchor": 0.82, "fade": False},
+            "march8_market": {"title": "Весенний рынок", "anchor": 0.8, "fade": False},
+            "march8_amalia": {"title": "Пробуждение весны", "anchor": 0.8, "fade": False},
+            "march8_artisan": {"title": "Ирис Созидания", "anchor": 0.8, "fade": False},
+            "march8_mist": {"title": "Подарок ворона", "anchor": 0.8, "fade": False, "explicit": True},
+            "march8_phoenix": {"title": "Огненные маки", "anchor": 0.8, "fade": False, "explicit": True},
+            "march8_ziyat": {"title": "Мимоза Зията", "anchor": 0.8, "fade": False, "explicit": True},
+        },
+    },
+    "april1": {
+        "selector": REGULAR_SCREEN,
+        "title": "1 апреля",
+        "from": "04-01",
+        "to": "04-01",
+        "screens": {
+            "april1_summon": {"title": "Ошибка призыва", "anchor": 0.8, "fade": False},
+            "april1_ladle": {"title": "Не та Тень", "anchor": 0.8, "fade": False},
+            "april1_duel": {"title": "Битва титанов", "anchor": 0.8, "fade": False},
+            "april1_ziyat": {"title": "Непотопляемая армада", "anchor": 0.88, "fade": False, "explicit": True},
+            "april1_phoenix": {"title": "Феникс средней прожарки", "anchor": 0.8, "fade": False, "explicit": True},
+            "april1_mist": {"title": "Парные сковороды +12", "anchor": 0.8, "fade": False, "explicit": True},
+        },
+    },
+    "easter": {
+        "selector": REGULAR_SCREEN,
+        "title": "Пасха",
+        "easter": True,
+        "screens": {
+            "easter_dawn": {"title": "Пасхальный звон", "anchor": 0.8, "fade": False},
+            "easter_square": {"title": "Катание яиц", "anchor": 0.8, "fade": False},
+            "easter_rabbit": {"title": "Неожиданный гость", "anchor": 0.8, "fade": False},
+            "easter_pysanka": {"title": "Пасхальная роспись", "anchor": 0.8, "fade": False},
+            "easter_mist": {"title": "Подарок кролика", "anchor": 0.8, "fade": False, "explicit": True},
+            "easter_phoenix": {"title": "Рождение Феникса", "anchor": 0.8, "fade": False, "explicit": True},
+            "easter_ziyat": {"title": "Пасха в Зияте", "anchor": 0.8, "fade": False, "explicit": True},
+        },
+    },
+}
 
 
 def asset(name: str):
@@ -212,7 +349,7 @@ def build(video: Path, still: Path, original: Path, name: str):
              "-c:v", "libvpx-vp9", "-crf", "24", "-b:v", "0", "-row-mt", "1",
              "-pix_fmt", "yuv420p", "-an", "-f", "webm", str(out)], input=data)
         out = finalize(name, out, "webm", tier)
-        # Постер — первый кадр под тем же хешем: юзерскрипт ставит его фоном,
+        # Постер — первый кадр под тем же хешем: расширение ставит его фоном,
         # пока видео не декодировалось, иначе на кадр-два виден оригинал.
         poster = out.with_suffix(".webp")
         run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -251,6 +388,67 @@ def build_still(still: Path, original: Path, name: str):
     return name
 
 
+def fade_edges(image, only_top: bool):
+    """Увести края картинки в чёрный: сверху шире, с остальных сторон узко."""
+    h, w = image.shape[:2]
+
+    def ramp(size, start, end):
+        at = np.arange(size) / size
+        edge = np.clip(np.minimum(at / start, (1 - at - 1 / size) / end), 0, 1)
+        return edge * edge * (3 - 2 * edge)
+    if only_top:
+        at = np.clip(np.arange(h) / h / 0.1, 0, 1)
+        mask = np.broadcast_to((at * at * (3 - 2 * at))[:, None], (h, w))
+    else:
+        mask = ramp(h, 0.16, 0.06)[:, None] * ramp(w, 0.06, 0.06)[None, :]
+    return (image * mask[..., None]).round().astype(np.uint8)
+
+
+def finalize_loading(name: str, tmp: Path):
+    digest = hashlib.sha256(tmp.read_bytes()).hexdigest()[:8]
+    final = tmp.with_name(f"{name}.{digest}.webp")
+    for old in tmp.parent.glob(f"{name}.*.webp"):
+        if old != final:
+            old.unlink()
+    tmp.replace(final)
+    return f"loading/{final.name}"
+
+
+def build_screen(name: str, spec: dict, out: Path):
+    source = next(LOADING_SRC.glob(f"{name}.*"))
+    w, h = dims(source)
+    image = raw(["-i", str(source), "-pix_fmt", "rgb24"], w, h, 3)[0]
+    if spec["fade"]:
+        image = fade_edges(image, spec["fade"] == "top")
+    paths = {}
+    for kind, filters in {"path": "null", "thumb": "scale=192:-2:flags=lanczos"}.items():
+        tmp = out / f"{name}.{kind}.tmp"
+        run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+             "-s", f"{w}x{h}", "-i", "-", "-vf", filters, "-c:v", "libwebp",
+             "-quality", "88", "-f", "webp", str(tmp)], input=image.tobytes())
+        paths[kind] = finalize_loading(name if kind == "path" else f"{name}_thumb", tmp)
+    return {"title": spec["title"], "anchor": spec["anchor"], "aspect": round(w / h, 3),
+            "explicit": spec.get("explicit", False), **paths}
+
+
+def build_screens(screens_spec, out: Path):
+    with ThreadPoolExecutor(6) as pool:
+        built_screens = pool.map(lambda item: build_screen(*item, out), screens_spec.items())
+        return dict(zip(screens_spec, built_screens))
+
+
+def build_loading():
+    """Экраны загрузки: webp, миниатюра для выбора и таблица для расширения."""
+    out = EXT_NPC / "loading"
+    out.mkdir(parents=True, exist_ok=True)
+    seasons = {season: {**spec, "screens": build_screens(spec["screens"], out)}
+               for season, spec in LOADING_SEASONS.items()}
+    tmp = out / "logo.tmp"
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(LOADING_SRC / "logo.png"),
+         "-c:v", "libwebp", "-lossless", "1", "-f", "webp", str(tmp)])
+    return {"logo": finalize_loading("logo", tmp), "seasons": seasons}
+
+
 def main():
     # needs-regen/ намеренно мимо glob: там видео с артефактами генератора,
     # персонажи из него получают статичный апскейл, пока не будет чистого дубля
@@ -270,39 +468,77 @@ def main():
         "id": i,
         "priority": 1,
         "action": {"type": "redirect",
-                   "redirect": {"extensionPath": f"/npc/3x/{built(asset(n)).name}"}},
+                   "redirect": {"extensionPath": f"/npc/3x/{built(asset(n)).stem}.webp"}},
         "condition": {"urlFilter": f"||i.mist-game.ru/npc/{n}.jpg",
                       "resourceTypes": ["image"]},
     } for i, n in enumerate(served, 1)]
-    (ROOT / "extension" / "rules.json").write_text(
+    (EXTENSION / "rules.json").write_text(
         json.dumps(rules, indent=2, ensure_ascii=False) + "\n")
-    write_userscript(served)
+    write_extension(served)
     print(f"\nrules.json: {len(rules)} персонажей")
 
 
-def write_userscript(names):
-    """Проставить в юзерскрипте ссылки на портреты и версию.
+def write_extension(names):
+    """Записать таблицу файлов и версию расширения, собрать архив для магазина.
 
-    Версия — время сборки: растёт всегда, поэтому Tampermonkey замечает
-    обновление даже когда поменялся только код. Картинки к версии скрипта не
-    привязаны, у них своя инвалидация — хеш в имени файла.
+    Версия — время сборки, поэтому растёт всегда.
     """
-    path = ROOT / "mist-overhaul.user.js"
     version = time.strftime("%Y.%m.%d.%H%M")
+    portraits = {n: {t: f"{t}/{built(asset(n), t).name}" for t in TIERS} for n in names}
+    tables = {"PORTRAIT_FILES": portraits, "LOADING": build_loading()}
+    (EXTENSION / "assets.js").write_text(assets_script(tables))
 
-    def entry(n):
-        by_tier = ", ".join(f'"{t}": "{t}/{built(asset(n), t).name}"' for t in TIERS)
-        return f"    {n}: {{{by_tier}}}"
-    urls = ",\n".join(entry(n) for n in names)
+    path = EXTENSION / "manifest.json"
+    manifest = json.loads(path.read_text())
+    manifest["version"] = ".".join(str(int(part)) for part in version.split("."))
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 
-    text = re.sub(r"^// @version.*$", f"// @version      {version}",
-                  path.read_text(), count=1, flags=re.M)
-    text = re.sub(r"^(  // --- ссылки на портреты.*?---\n).*?(?=^  // --- конец блока)",
-                  lambda m: f"{m.group(1)}  const URLS = {{\n{urls},\n  }};\n",
-                  text, count=1, flags=re.M | re.S)
-    path.write_text(text)
-    print(f"юзерскрипт: версия {version}, {len(names)} ссылок")
+    pack_all(manifest, tables)
+
+
+def pack_all(manifest, tables):
+    DIST.mkdir(exist_ok=True)
+    firefox = {key: value for key, value in manifest.items() if key != "minimum_chrome_version"}
+    pack_extension("mist-overhaul-chrome.zip", manifest, tables)
+    pack_extension("mist-overhaul-firefox.zip", {**firefox, **FIREFOX}, tables)
+
+
+def pack_ready():
+    """Собрать архивы из готовой папки extension, ничего не пересчитывая."""
+    script = (EXTENSION / "assets.js").read_text()
+    tables = {name: json.loads(table) for name, table in
+              re.findall(r"^const (\w+) = (.*?);$", script, re.S | re.M)}
+    pack_all(json.loads((EXTENSION / "manifest.json").read_text()), tables)
+
+
+def assets_script(tables):
+    return "\n".join(f"const {name} = {json.dumps(table, ensure_ascii=False, indent=2)};\n"
+                     for name, table in tables.items())
+
+
+def packed_media(tables):
+    """Файлы из npc/, на которые ссылаются таблицы, и постеры анимаций."""
+    portraits = {path for tiers in tables["PORTRAIT_FILES"].values() for path in tiers.values()}
+    posters = {str(Path(path).with_suffix(".webp")) for path in portraits}
+    screens = {screen[kind] for spec in tables["LOADING"]["seasons"].values()
+               for screen in spec["screens"].values() for kind in ("path", "thumb")}
+    return sorted(portraits | posters | screens | {tables["LOADING"]["logo"]})
+
+
+def pack_extension(archive_name, manifest, tables):
+    generated = {"manifest.json": json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                 "assets.js": assets_script(tables)}
+    files = [EXTENSION / name for name in ("content.js", "clan-site.js", "npc.css", "rules.json")]
+    files += sorted((EXTENSION / "icons").glob("*.png"))
+    files += [EXT_NPC / path for path in packed_media(tables)]
+    archive = DIST / archive_name
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as pack:
+        for name, text in generated.items():
+            pack.writestr(name, text)
+        for file in files:
+            pack.write(file, file.relative_to(EXTENSION))
+    print(f"{archive_name}: {manifest['version']}, {archive.stat().st_size / 1e6:.0f} МБ")
 
 
 if __name__ == "__main__":
-    main()
+    pack_ready() if "--pack" in sys.argv else main()

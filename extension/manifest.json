@@ -1,26 +1,65 @@
 {
   "manifest_version": 3,
   "name": "Mist Overhaul",
-  "version": "1.0",
-  "description": "Анимированные портреты персонажей в игре Mist",
-  "permissions": ["declarativeNetRequest"],
-  "host_permissions": ["*://*.mist-game.ru/*"],
+  "version": "2026.12.27.2359",
+  "description": "Анимированные портреты персонажей и экраны загрузки в игре Mist",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.mist-game.ru/*"
+  ],
   "declarative_net_request": {
     "rule_resources": [
-      { "id": "npc", "enabled": true, "path": "rules.json" }
+      {
+        "id": "npc",
+        "enabled": true,
+        "path": "rules.json"
+      }
     ]
   },
   "content_scripts": [
     {
-      "matches": ["*://*.mist-game.ru/*"],
-      "css": ["npc.css"],
+      "matches": [
+        "*://*.mist-game.ru/*"
+      ],
+      "js": [
+        "assets.js",
+        "content.js"
+      ],
+      "css": [
+        "npc.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://templars-clan.online/*",
+        "https://www.templars-clan.online/*"
+      ],
+      "js": [
+        "clan-site.js"
+      ],
+      "run_at": "document_start",
       "all_frames": true
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["npc/*.webp"],
-      "matches": ["*://*.mist-game.ru/*"]
+      "resources": [
+        "npc/*"
+      ],
+      "matches": [
+        "*://*.mist-game.ru/*"
+      ]
     }
-  ]
+  ],
+  "minimum_chrome_version": "117"
 }
