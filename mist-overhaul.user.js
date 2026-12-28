@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Mist Overhaul
 // @namespace    https://github.com/netherguy4/mist-overhaul
-// @version      2026.10.08.1648
+// @version      2026.12.28.1455
 // @description  Анимированные портреты персонажей в Mist
 // @author       nether
 // @match        *://*.mist-game.ru/*
@@ -36,6 +36,9 @@
     });
     return;
   }
+
+  const extensionInstalled = () => document.documentElement.hasAttribute('data-mist-overhaul-extension');
+  if (extensionInstalled()) return;
 
   // Портреты не через @resource: Tampermonkey держал их с первой установки и не
   // перекачивал даже после смены ссылок — в игре отдавал сборку, которой на CDN
@@ -189,12 +192,23 @@
   /** Постер анимации: первый кадр под тем же хешем, что и webm. */
   const poster = path => path.replace(/\.webm$/, '.webp');
 
+  function createVideo({ name, src }) {
+    const video = document.createElement('video');
+    video.className = 'mist-overhaul';
+    video.dataset.npc = name;
+    Object.assign(video, { src, autoplay: true, loop: true, muted: true, playsInline: true });
+    video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;'
+                        + 'object-fit:fill;pointer-events:none';
+    return video;
+  }
+
   function showPortrait(el, state) {
     el.style.backgroundSize = '100% 100%';
     el.style.backgroundRepeat = 'no-repeat';
     el.style.backgroundImage = `${state.image}, ${state.original}`;
     state.rendered = getComputedStyle(el).backgroundImage;
-    if (!state.video) return;
+    if (!state.src) return;
+    state.video ??= createVideo(state);
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     if (state.video.parentElement !== el) {
       el.appendChild(state.video);
@@ -203,18 +217,20 @@
   }
 
   async function swapBg(el) {
-    if (!el.isConnected) return;
+    if (!el.isConnected || extensionInstalled()) return;
     const cur = getComputedStyle(el).backgroundImage;
     const name = npcName(cur);
     const previous = backgrounds.get(el);
     if (previous && cur === previous.rendered
-        && (!previous.video || previous.video.parentElement === el)) return;
+        && (!previous.src || previous.video?.parentElement === el)) return;
     const path = URLS[name]?.[TIER];
     const reuse = previous?.name === name && previous?.image ? previous
-      : detachedPortrait?.name === name ? detachedPortrait : null;
+      : name && detachedPortrait?.name === name ? detachedPortrait : null;
+    const video = reuse?.video;
+    if (reuse && reuse !== previous) reuse.video = null;
     if (previous) {
       backgrounds.delete(el);
-      if (previous.video !== reuse?.video) previous.video?.remove();
+      if (previous.video !== video) previous.video?.remove();
       delete el.dataset.mistOverhaul;
       el.style.backgroundSize = previous.size;
       el.style.backgroundRepeat = previous.repeat;
@@ -225,10 +241,10 @@
       name, original: cur === previous?.rendered ? previous.original : cur,
       rendered: cur, size: el.style.backgroundSize,
       repeat: el.style.backgroundRepeat, position: el.style.position,
-      image: reuse?.image, video: reuse?.video,
+      image: reuse?.image, src: reuse?.src, video,
     };
     backgrounds.set(el, state);
-    const current = () => el.isConnected && backgrounds.get(el) === state
+    const current = () => el.isConnected && !extensionInstalled() && backgrounds.get(el) === state
       && getComputedStyle(el).backgroundImage === state.rendered;
     el.dataset.mistOverhaul = name;
     detachedPortrait = null;
@@ -251,12 +267,7 @@
     const still = await source(poster(path));
     if (!current()) return;
     state.image = `url(${still})`;
-    const v = state.video = document.createElement('video');
-    v.className = 'mist-overhaul';
-    v.dataset.npc = name;
-    Object.assign(v, { src, autoplay: true, loop: true, muted: true, playsInline: true });
-    v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;'
-                    + 'object-fit:fill;pointer-events:none';
+    state.src = src;
     showPortrait(el, state);
   }
 
