@@ -117,6 +117,40 @@ const until = async cond => {
       field.querySelector('video')?.dataset.npc === name));
   }
 
+  const portrait = () => {
+    const node = document.createElement('div');
+    node.className = 'userpic';
+    node.style.cssText = 'width:181px;height:267px;background:url(//i.mist-game.ru/npc/innkeeper.jpg)';
+    return node;
+  };
+  const [first, second] = [portrait(), portrait()];
+  host.replaceChildren(first);
+  await until(() => first.querySelector('video'));
+  first.remove();
+  await sleep(50);
+  host.append(second);
+  await until(() => second.querySelector('video'));
+  host.append(first);
+  await sleep(300);
+  check('возвращённый портрет не отбирает видео у такого же',
+    [first, second].every(node => node.querySelectorAll('video').length === 1));
+
+  const shared = portrait();
+  let rendered;
+  let rewrites = 0;
+  const otherScript = new MutationObserver(() => {
+    const current = getComputedStyle(shared).backgroundImage;
+    if (current === rendered || rewrites === 100) return;
+    rewrites++;
+    shared.style.backgroundImage = `url(data:,), ${current}`;
+    rendered = getComputedStyle(shared).backgroundImage;
+  });
+  otherScript.observe(shared, { attributes: true });
+  host.replaceChildren(shared);
+  await sleep(300);
+  otherScript.disconnect();
+  check('чужая перезапись фона не вызывает бесконечный спор', rewrites > 0 && rewrites < 5);
+
   out.dataset.done = '';
 })();
 </script>

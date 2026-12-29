@@ -1,4 +1,14 @@
-(() => {
+((startMistOverhaul) => {
+  const storeCopy = 'mistOverhaulStoreCopy';
+  const fromStore = 'update_url' in chrome.runtime.getManifest();
+  if (fromStore) localStorage.setItem(storeCopy, '');
+  if (fromStore || localStorage.getItem(storeCopy) === null) startMistOverhaul();
+  else document.addEventListener('DOMContentLoaded', () => {
+    if ('mistOverhaulExtension' in document.documentElement.dataset) return;
+    localStorage.removeItem(storeCopy);
+    startMistOverhaul();
+  });
+})(() => {
   'use strict';
 
   if ('mistOverhaulExtension' in document.documentElement.dataset) return;
@@ -40,12 +50,32 @@
   /** Постер анимации: первый кадр под тем же хешем, что и webm. */
   const poster = path => path.replace(/\.webm$/, '.webp');
 
+  function createVideo({ name, src }) {
+    const video = document.createElement('video');
+    video.className = 'mist-overhaul';
+    video.dataset.npc = name;
+    Object.assign(video, { src, autoplay: true, loop: true, muted: true, playsInline: true });
+    video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;'
+                        + 'object-fit:fill;pointer-events:none';
+    return video;
+  }
+
+  function takeDetachedVideo(name) {
+    if (!name || detachedPortrait?.name !== name) return null;
+    const { video } = detachedPortrait;
+    detachedPortrait.video = null;
+    return video;
+  }
+
+  const isShown = (el, state, background) => background.includes(state.layer)
+    && (!state.src || state.video?.parentElement === el);
+
   function showPortrait(el, state) {
     el.style.backgroundSize = '100% 100%';
     el.style.backgroundRepeat = 'no-repeat';
     el.style.backgroundImage = `${state.image}, ${state.original}`;
-    state.rendered = getComputedStyle(el).backgroundImage;
-    if (!state.video) return;
+    if (!state.src) return;
+    state.video ??= createVideo(state);
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     if (state.video.parentElement !== el) {
       el.appendChild(state.video);
@@ -58,49 +88,29 @@
     const cur = getComputedStyle(el).backgroundImage;
     const name = npcName(cur);
     const previous = backgrounds.get(el);
-    if (previous && cur === previous.rendered
-        && (!previous.video || previous.video.parentElement === el)) return;
+    const sameNpc = Boolean(previous) && previous.name === name;
+    if (sameNpc && isShown(el, previous, cur)) return;
     const path = PORTRAIT_FILES[name]?.[TIER];
-    const reuse = previous?.name === name && previous?.image ? previous
-      : detachedPortrait?.name === name ? detachedPortrait : null;
+    const video = sameNpc ? previous.video : takeDetachedVideo(name);
     if (previous) {
       backgrounds.delete(el);
-      if (previous.video !== reuse?.video) previous.video?.remove();
+      if (previous.video !== video) previous.video?.remove();
       delete el.dataset.mistOverhaul;
       el.style.backgroundSize = previous.size;
       el.style.backgroundRepeat = previous.repeat;
       el.style.position = previous.position;
     }
     if (!path) return;
+    const layer = fileUrl(poster(path));
     const state = {
-      name, original: cur === previous?.rendered ? previous.original : cur,
-      rendered: cur, size: el.style.backgroundSize,
-      repeat: el.style.backgroundRepeat, position: el.style.position,
-      image: reuse?.image, video: reuse?.video,
+      name, layer, image: `url(${layer})`,
+      original: previous && cur.includes(previous.layer) ? previous.original : cur,
+      size: el.style.backgroundSize, repeat: el.style.backgroundRepeat, position: el.style.position,
+      src: path.endsWith('.webm') ? fileUrl(path) : null, video,
     };
     backgrounds.set(el, state);
     el.dataset.mistOverhaul = name;
     detachedPortrait = null;
-    // При смене квеста готовый слой переносим в том же проходе observer, до отрисовки.
-    if (state.image) {
-      showPortrait(el, state);
-      return;
-    }
-    if (!path.endsWith('.webm')) {
-      // статичный портрет — обычным фоном, оригинал остаётся нижним слоем
-      state.image = `url(${fileUrl(path)})`;
-      showPortrait(el, state);
-      return;
-    }
-    // анимацию фоном не поставить, поэтому кладём <video> поверх, а под него —
-    // постер с первым кадром: без него на кадр-два виден оригинал
-    state.image = `url(${fileUrl(poster(path))})`;
-    const v = state.video = document.createElement('video');
-    v.className = 'mist-overhaul';
-    v.dataset.npc = name;
-    Object.assign(v, { src: fileUrl(path), autoplay: true, loop: true, muted: true, playsInline: true });
-    v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;'
-                    + 'object-fit:fill;pointer-events:none';
     showPortrait(el, state);
   }
 
@@ -441,4 +451,4 @@
 
   onDomReady(detectSeason);
   currentSeasons.forEach(showLoading);
-})();
+});
