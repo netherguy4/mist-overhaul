@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Mist Overhaul
 // @namespace    https://github.com/netherguy4/mist-overhaul
-// @version      2026.12.28.1455
+// @version      2026.12.30.1120
 // @description  Анимированные портреты персонажей в Mist
 // @author       nether
 // @match        *://*.mist-game.ru/*
@@ -26,6 +26,7 @@
       const request = event.data;
       if (!request || request.type !== 'mist-clan:check-extension' || request.slug !== 'mist-overhaul') return;
       if (typeof request.requestId !== 'string' || request.requestId.length > 64 || typeof GM_info === 'undefined') return;
+      if (document.documentElement.hasAttribute('data-mist-overhaul-extension')) return;
       window.postMessage({
         type: 'mist-clan:extension-status',
         requestId: request.requestId,
@@ -38,7 +39,42 @@
   }
 
   const extensionInstalled = () => document.documentElement.hasAttribute('data-mist-overhaul-extension');
-  if (extensionInstalled()) return;
+  if (extensionInstalled()) {
+    self.caches?.delete('mist-overhaul');
+    return;
+  }
+
+  const MOVED = 'mist-extension-notice:mist-overhaul';
+
+  function offerExtension() {
+    if (extensionInstalled()) return;
+    let stack = document.querySelector('#mist-extension-notices');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.id = 'mist-extension-notices';
+      stack.style.cssText = 'position:fixed;right:12px;bottom:44px;z-index:10000;display:grid;gap:8px;width:300px';
+      document.body.append(stack);
+    }
+    const card = document.createElement('section');
+    card.setAttribute('aria-label', 'Mist Overhaul');
+    card.style.cssText = 'padding:12px;border:2px solid #69472e;background:#f1e8c9;color:#4a2f1b;'
+      + 'font:13px/1.4 Tahoma,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5)';
+    card.innerHTML = `<b>Mist Overhaul теперь расширение</b>
+      <p style="margin:6px 0 10px">Старый скрипт больше не обновляется. После установки он отключится сам и появятся новые экраны загрузки.</p>
+      <a href="https://templars-clan.online/extensions/mist-overhaul" target="_blank" rel="noopener"
+        style="display:inline-block;padding:6px 10px;background:#0f6675;color:#fff;text-decoration:none">Перейти к установке</a>
+      <button type="button" style="margin-left:8px;padding:6px;border:0;background:none;color:#7a5a3c;font:inherit;text-decoration:underline;cursor:pointer">Скрыть на 3 дня</button>`;
+    card.querySelector('button').addEventListener('click', () => {
+      localStorage.setItem(MOVED, String(Date.now() + 3 * 24 * 60 * 60 * 1000));
+      card.remove();
+    });
+    stack.append(card);
+  }
+
+  const supported = /Chrome\/|Firefox\//.test(navigator.userAgent);
+  if (supported && window.top === window.self && Date.now() > Number(localStorage.getItem(MOVED))) {
+    addEventListener('load', () => setTimeout(offerExtension, 3000));
+  }
 
   // Портреты не через @resource: Tampermonkey держал их с первой установки и не
   // перекачивал даже после смены ссылок — в игре отдавал сборку, которой на CDN

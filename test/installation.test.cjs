@@ -17,6 +17,7 @@ function clanSite(origin, manager = 'Tampermonkey') {
   };
   const sandbox = {
     window: page, unsafeWindow: page, location: { origin },
+    document: { documentElement: { hasAttribute: () => false } },
     GM_info: { script: { version }, scriptHandler: manager }
   };
   runInNewContext(script, sandbox);
@@ -56,4 +57,21 @@ test('название менеджера не привязано к Tampermonke
   const { send, replies } = clanSite('https://templars-clan.online', 'Violentmonkey');
   send({ type: 'mist-clan:check-extension', slug, requestId: 'test' });
   assert.equal(replies[0].data.manager, 'Violentmonkey');
+});
+
+test('рядом с расширением скрипт молчит, а в игре освобождает свой кеш', () => {
+  const origin = 'https://templars-clan.online';
+  const document = { documentElement: { hasAttribute: name => name === 'data-mist-overhaul-extension' } };
+  let listener;
+  const replies = [];
+  const page = { addEventListener(type, fn) { listener = fn; }, postMessage(data) { replies.push(data); } };
+  runInNewContext(script, { window: page, document, location: { origin }, GM_info: { script: { version } } });
+  listener({ data: { type: 'mist-clan:check-extension', slug, requestId: 'test' }, source: page, origin });
+  assert.equal(replies.length, 0);
+
+  const deleted = [];
+  runInNewContext(script, {
+    document, location: { origin: 'https://world.mist-game.ru' }, self: { caches: { delete: name => deleted.push(name) } }
+  });
+  assert.deepEqual(deleted, ['mist-overhaul']);
 });
