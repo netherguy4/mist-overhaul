@@ -100,7 +100,7 @@ async function checkLoading() {
     const explicit = await names('#mo-loading-explicit');
     const safe = (await names('.mo-loading-grid')).filter(name => !explicit.includes(name));
     const kind = path ? 'обычный набор' : 'новогодний набор';
-    check(`${kind}: ${safe.length} обычных, ${explicit.length} откровенных`, safe.length === 8 && explicit.length === 3);
+    check(`${kind}: ${safe.length} обычных, ${explicit.length} откровенных`, safe.length === 8 && explicit.length === (path ? 9 : 6));
     const modes = [['safe', safe], ['explicit', explicit], ['all', [...safe, ...explicit]]];
     for (const [mode, allowed] of modes) {
       if (!await tab.run(`!!document.querySelector('#mo-loading-picker')`)) await click('#mo-loading-button');

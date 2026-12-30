@@ -1,0 +1,104 @@
+season;key;title;explicit;anchor;fade;file;sha256
+regular;trio;Троица;0;0.6;;001-regular-main-01.png;c19e77cd9d5e25d929ed40d20d13eb62231c35b0b4bcd58f8a607fc86aee8a4d
+regular;belong;Новый Белонг;0;0.76;;002-regular-main-02.png;1d3bbe26fb16abb48da9d3546f4be9b5a06ad5fb6a1cedb863fb5a2999afb388
+regular;arena;Замок Поединков;0;0.78;;003-regular-main-03.png;bde63fd9e81a72d1411947826808916a998d4ebb5bb4969b197c0d9c9322c9f1
+regular;war;Война Гордыни;0;0.74;;004-regular-main-04.png;40a63cb01c55958821cbaf071fe19ed33801fdd671f31a03a17ea46f0a7f468f
+regular;tunnel;Забытый тоннель;0;0.81;;005-regular-main-05.png;0c9dd2ad44bb10a12d0da1a22a3cad8699a611ff51d697e1191353b2ae6a3f9c
+regular;caravan;Караван;0;0.82;;006-regular-main-06.png;ad17f69ccf4e275f9b65812cbcb840d5342cdedcecacdcd75b4751b85ebb43fd
+regular;inn;Таверна Белонга;0;0.81;;007-regular-main-07.png;19f0b7a25131d17177819c235ca920cbe98c0f587873fb8304ebba076b9b6970
+regular;regular_main_08;Опасный клёв;0;0.8;;008-regular-main-08.png;3da1d55682fa3c6491bf9c12ad71206add694066bd18b03e430c5ddbf08d9343
+regular;mist_scout;Разведчица Ордена Тумана;1;0.82;;009-regular-extra-01.png;a6d5d4bb91a5c75509c0ebedb799affe32224ee9a0245809d024504a18426411
+regular;phoenix_warrior;Воительница Ордена Феникса;1;0.82;;010-regular-extra-02.png;077bcdaeedf1e591f9a0abb2f74c77eef1545382b397135bbb9e56dfb9697f4d
+regular;ziyat_corsair;Корсарка Зията;1;0.84;;011-regular-extra-03.png;99064f43f75f0ad0fcea9c5eab30f0688844227aff8376e273df16400d8b88ef
+regular;regular_extra_04;Жемчужина Зията;1;0.8;;012-regular-extra-04.png;f80b2048eebe44f401a769bfe6b73dc65bf872e0c2f72d192689bb5c07e47fb9
+regular;regular_extra_05;Соколица Авалона;1;0.8;;013-regular-extra-05.png;8a017faf8acba7bda08f4559d2dbe6781d854e381ec7569174127476ef697d99
+regular;regular_extra_06;Танцовщица Силура;1;0.8;;014-regular-extra-06.png;bf7d9c8fd4cf56198cca302d47a02aa5ea1823e618043be12ca03db302b0ee19
+regular;regular_extra_07;Контрабандистка;1;0.8;;015-regular-extra-07.png;e15a8728876f19b99308b531bc444aadafb5d4beb6ff28289fd1637b72c1b76b
+regular;regular_extra_08;Госпожа Толедо;1;0.8;;016-regular-extra-08.png;4f5fd596e0d8ef10e2dcd55a60927f48e4256a20192d543ebf1487cd10b97ca3
+regular;regular_extra_09;Ночной дозор;1;0.8;;017-regular-extra-09.png;817c0f582aa2bbea289f402c64323a09fe5ddf0cb63000986ad0c02b52a208ec
+new_year;guardians;На страже зимы;0;0.55;;018-new-year-main-01.png;3c46a72ec3246d1ef92dccc69a8e4ef388dea053d34c70c4bff504b56a537399
+new_year;counter;Лавка подарков;0;0.77;;019-new-year-main-02.png;b7e90e3c5894222fb91bad3645ef3517095e19047b71b425867c410d1c7d8752
+new_year;months;Зимние Стражи;0;0.82;;020-new-year-main-03.png;92be6cdbf0bf102fd3c3a1f0e153b3aed791b6318fc2f95a989aea510d4e75d0
+new_year;carnival;Ледяной карнавал;0;0.76;;021-new-year-main-04.png;c4bfc2e6412d4ea60f10a626ab21310ab6dc97313ddfea30aeff34cf8a8b21bc
+new_year;baubles;Битва за ёлочные шары;0;0.78;;022-new-year-main-05.png;235158eb57eb40c0f0848412d3a4151ee3d2cbb0fbb3d0b95d49001197cf794b
+new_year;revellers;Гулянье в таверне;0;0.82;;023-new-year-main-06.png;95d0e346988e3e207886f6eb462b40fc7db2d89b963cdb108d28868027acd1b6
+new_year;ice_hall;Ледяной чертог;0;0.65;all;024-new-year-main-07.png;3ee4ef4878da42794bc2386ff70654975badfca612033409e9cd712b819d7347
+new_year;town;Площадь за окном;0;0.72;;025-new-year-main-08.png;c1e935165f23bdb212bf5143463033ddbe9d4ec5e70b10a2375b35961e686898
+new_year;snow_market;Чары у зимнего источника;1;0.82;;026-new-year-extra-01.png;600bc7e6868f0734ccbd2bec5fcc972c741e2594b1d45908c29914210aee872a
+new_year;snow_hall;Маска ледяного карнавала;1;0.84;;027-new-year-extra-02.png;9436df7a5a9901bc2e93c84fcff52ebc59646259e57bfde8c294bff6f2b71b38
+new_year;snow_gate;Фонарь Снегурочки;1;0.82;;028-new-year-extra-03.png;40aaed2a35ddd890d48d6d80b83017368cbc12074d3049e9517b160ecda3b19c
+new_year;new_year_extra_04;Снежная дуэль;1;0.8;;029-new-year-extra-04.png;efa992a46a749b01f9aa530ad631899a476905b97a4fbcf35710d92827e1171f
+new_year;new_year_extra_05;Звезда над Белонгом;1;0.8;;030-new-year-extra-05.png;076d50189a21ef4aedd3e2582cc68f0e0095b0d411c5c89bcc0d87c98f279006
+new_year;new_year_extra_06;Под северным сиянием;1;0.8;;031-new-year-extra-06.png;fc72b28051a8227a40d63b952cec8ad7225f4f6e016029b143eab8301b359929
+halloween;halloween_trio;Проклятая Троица;0;0.8;top;032-halloween-main-01.png;9afcc5eef2177de0150427f77a6d3d19a32c3e2cd1105f989e6780fd4895c5d7
+halloween;halloween_bell;Полуночный звон;0;0.8;;033-halloween-main-02.webp;8816a804110de076bdb5fdbb3c22e0655a8d3f0a30d34b4afa587c6fc26e6d16
+halloween;halloween_shadows;Восстание Теней;0;0.8;;034-halloween-main-03.png;3ee4f2d597e8992510b68b81f476f3e7bc4e3aea0b41f4db76d2615620b99e22
+halloween;halloween_tunnel;Глаз в кристалле;0;0.8;;035-halloween-main-04.webp;ea88dbc75a8d036d04c000218812d66b7de13fa1d7c6611558a49104d5f93301
+halloween;halloween_inn;Пир призраков;0;0.82;;036-halloween-main-05.webp;54a55b005e411205eb82f0a8a6e4cc5033e00806ee5ff7c2e8a4ae996e72828c
+halloween;halloween_caravan;Призрачный караван;0;0.8;;037-halloween-main-06.webp;9df6756cabaea2013e93a3d98e1058289bb484c229eb8019942948231afeee5f
+halloween;halloween_witch;Ведьма Ордена Тумана;1;0.8;;038-halloween-extra-01.webp;95623c3efc10abfd33ad8a6dee20751c391b758680469ea685f11082dfd22e45
+halloween;halloween_vampire;Вампирша Зията;1;0.8;top;039-halloween-extra-02.png;31ad63ac9b44b3065937b95d97e6d9a88074937766ba4738f897ee6263f5f36f
+halloween;halloween_demon;Демонесса Феникса;1;0.8;;040-halloween-extra-03.webp;5dc3a1e538f3ed676641df19b8f65ae5f0c8242db6886411ae05aaa692aa75ea
+halloween;halloween_extra_04;Мотыльки из склепа;1;0.8;;041-halloween-extra-04.png;392bb5deeda68050ef1ddbd8353f4aeb15317e138e36e15f1823623a40ecb03d
+halloween;halloween_extra_05;Полуночный вальс;1;0.8;;042-halloween-extra-05.png;3b68c05be3c081c1c7093776ff787314bebc6545e6b87c06a5258de3818a5418
+halloween;halloween_extra_06;Пробуждение пугала;1;0.8;;043-halloween-extra-06.png;14f427407d36e05924980efab810b1d5bb861e9a6db331e306371bac0b7f0cf4
+birthday;birthday_trio;Троица на празднике;0;0.8;;044-birthday-main-01.png;4279ce2adfeb7bc81f7828542f2e612d1cfe7b673e1244e44dfb0afc5c59f9dc
+birthday;birthday_bell;Первый удар колокола;0;0.8;;045-birthday-main-02.webp;b96fb7eae583147f9d8f5d66198bc42e5204beab84e941105ea2055978f092df
+birthday;birthday_peace;Единство четырёх городов;0;0.8;;046-birthday-main-03.webp;5d887bbe5aa0f99f450d417b97e18211ae0860c42f941554ff06039b5080d3b1
+birthday;birthday_champion;Чемпион Белонга;0;0.8;;047-birthday-main-04.png;8fc72f2d253427385eaed4e229de0d8a548496320ed480d5fe3802bbe37ebf38
+birthday;birthday_feast;Торт в честь Белонга;0;0.8;;048-birthday-main-05.webp;ffa8a55515ef6286e1b5ab1d54b444ef2f2e8bbd5e51c1a053638c2f1ebe1f84
+birthday;birthday_salute;Возрождение Феникса;0;0.8;;049-birthday-main-06.webp;dc2f87bcfc8f8cbf8fce18fff218d22687e26f3d7146f00927bed5b2b76ad075
+birthday;birthday_mist;За маской;1;0.8;;050-birthday-extra-01.png;a3ba687accbbfbcce85693e90164330e21327c9453bfe2d3d581ca3d6315f0c1
+birthday;birthday_ziyat;Регата Зията;1;0.84;top;051-birthday-extra-02.png;e3b27ea8236a4f1ba70fb51567997f50af70731504b0f91a5049e424ad94fa8c
+birthday;birthday_phoenix;Огни Белонга;1;0.83;;052-birthday-extra-03.webp;1f3246f9f17cd585b5f0a73fbe1cbf31a82de02e6bd6d12292e52424fd92d21e
+birthday;birthday_extra_04;Похититель ленты;1;0.8;;053-birthday-extra-04.png;d7f0a05864f79f9ba150ee77a29e651aa610616d043a2d3ca4b4856f62b1833f
+birthday;birthday_extra_05;Первая кружка;1;0.8;;054-birthday-extra-05.png;cea4977a0c81c2b7dd48b8191573a1ea740bb77ff9391d34256a0171c7fbbba1
+birthday;birthday_extra_06;Солнце Белонга;1;0.8;;055-birthday-extra-06.png;5439618247c87b638b1618c8227830ed79f0260798a18cfb97223a97b400548e
+valentine;valentine_guardians;Стражи клятвы;0;0.82;;056-valentine-main-01.webp;4d89d0028bca3a94171e3e75f976c6ae07ec69f23e9488f7f479187e1da9f3eb
+valentine;valentine_walls;Свидание в Белонге;0;0.8;;057-valentine-main-02.webp;1b8a0a3dc0fb5313dc1d70d29d0370ea9b143103994e582c5b62a0762dcbc4da
+valentine;valentine_ball;Бал влюблённых;0;0.8;;058-valentine-main-03.webp;43b3f14b338bf4523b5f616ee3297f762bbdaf29aae540726490c7bf0a0aa78c
+valentine;valentine_rings;Сквозь обручальное кольцо;0;0.8;;059-valentine-main-04.webp;3749c29c7ecb83e9d0c790db08b8aca8a58df5266a8ed1481847b1b756a8f945
+valentine;valentine_main_05;Сердце кузницы;0;0.8;;060-valentine-main-05.png;bccbadfcc229608afc3e5485528e0bde86afb918d0d9e0fcdbda42b29a21045b
+valentine;valentine_main_06;Следы на снегу;0;0.8;;061-valentine-main-06.png;ca60762173ae746905954ae5ba84692a3a4e6c365422483115dce24b57f41b8e
+valentine;valentine_archer;Стрела любви;1;0.82;top;062-valentine-extra-01.png;2797ec267cc77644677465ec3244c8fb2e61f75bf77a1c932fd90ca20f12283c
+valentine;valentine_love;Лодка в лепестках роз;1;0.8;;063-valentine-extra-02.png;46887a7f265b6dca2c3b9b89b54b3c64a16178bf2cd32edf70c546d4f76537d3
+valentine;valentine_ziyat;Письмо из Зията;1;0.8;;064-valentine-extra-03.webp;bc6d9120a000cc0a07e7c1d82a6732677afe74a29a1800d71c4f50bf36619e4d
+valentine;valentine_extra_04;Партия на поцелуй;1;0.8;;065-valentine-extra-04.png;ccf2b0f031de498f45ae21c7fee72ea5e6c4969804c69571f66e5edd79067a94
+valentine;valentine_extra_05;Серенада в Белонге;1;0.8;;066-valentine-extra-05.png;50d9fc2f8c9554c6d5bb31cb4fe616859b44e446a5bffac30adc4c3e79f6c165
+valentine;valentine_extra_06;Жмурки в саду;1;0.8;;067-valentine-extra-06.png;5e0325d486f9f9a034e890efa74fd42cf268317af906020593816ff62449e801
+march8;march8_sisters;После поединка;0;0.82;;068-march8-main-01.png;3311d7f26baaffa0792797c9c8b5153e82833167c60f7d28e31e4e58b3ab5673
+march8;march8_market;Весенний рынок;0;0.8;;069-march8-main-02.webp;3f684e2ee85a1f3d42b34073f2f8bbde0ebcea624b2f2c9b250aba416a3ae078
+march8;march8_amalia;Пробуждение Амалии;0;0.8;;070-march8-main-03.png;95ef3dbca8ecfd12a114b3f6de4dc6cb623921277da576aedafd3bbc4907de4f
+march8;march8_artisan;Ирис Созидания;0;0.8;;071-march8-main-04.webp;9310da343e8b50b092149ab1498e8e7b7563e7400453c8af77b3bc2f5da6c3bc
+march8;march8_main_05;Хрустальные тюльпаны;0;0.8;;072-march8-main-05.png;b8e2c0b5460c0fa5879caca8b03779131d297adfe8627b87f1d501be8b135886
+march8;march8_main_06;Фонтан Белонга;0;0.8;;073-march8-main-06.png;2eb39a83128d65f05a8ae6bf9af82bcd2d37672abdebcdcc0b14a8f6433dbfee
+march8;march8_mist;Подарок ворона;1;0.8;;074-march8-extra-01.png;bb1b338b98eb2fb8c07f82e03d569426bad2653a75774694672d5f4b9f45d0bd
+march8;march8_phoenix;Венок для боевого коня;1;0.8;;075-march8-extra-02.png;8f5c90db82ffaab3905e436e382f1899dbcd33603244fd55ad70b3a6ba9dc9e5
+march8;march8_ziyat;Мимоза Зията;1;0.8;;076-march8-extra-03.webp;4aa3c48b75bc0df12fa084f4548f7cbeb6abec8b124dc839894573e101dddefb
+march8;march8_extra_04;Аромат первой сирени;1;0.8;;077-march8-extra-04.png;4c0824a590aa67ae8ecb61c114ec12c2d3457c0b5592ac02461856134412b4a1
+march8;march8_extra_05;Цветы для победительницы;1;0.8;;078-march8-extra-05.png;84420436d85cbd518f9a6808c6544929dde6d41bed566438e9bfd8cbb79b945f
+march8;march8_extra_06;Качели над Белонгом;1;0.8;;079-march8-extra-06.png;4f881c816ae5855585279a3ee9b1e0976338e7978cb0bda15ba5b92c6f965a06
+april1;april1_summon;Ошибка призыва;0;0.8;;080-april1-main-01.png;342a5e65a6e3d867e07c01db5a73636fb9346aff718c785d9ad05ee1c628bcb5
+april1;april1_ladle;Не та Тень;0;0.8;;081-april1-main-02.png;110228474bc59229f1574ac4c961862fefe68bb693f853f05cbac5a2127047b1
+april1;april1_duel;Хлеб против рыбы;0;0.8;;082-april1-main-03.webp;3261188d3bda07c89e879758c1219cec3e07c77804f7324c41c67978623f7100
+april1;april1_main_04;Поединок на подушках;0;0.8;;083-april1-main-04.png;46fb3b7a89793a7eb4e93374e935c530fbc1d5241904df2b08f59afaac62b6bb
+april1;april1_main_05;Гроза караванов;0;0.8;;084-april1-main-05.png;c983b24360d9f31ca21f9d6ce6d9afbab1a6366677e8591c85ee4343f6cf4d54
+april1;april1_main_06;Хозяин арсенала;0;0.8;;085-april1-main-06.png;200a1cf31a398a8bd84afcda2f74b0d7a8cee4f785e679d76dd7ddd8f4f3920e
+april1;april1_extra_01;Его Пушистое Величество;1;0.8;;086-april1-extra-01.png;4c11ec694d51fe973610394a6381a0b1d767d823099464c49176d03d68b76f1c
+april1;april1_extra_05;Скрытность Ордена Тумана;1;0.8;;089-april1-extra-05.png;03851f7b8cf58aec669a4776a5c4eb5ce2f9039db474868b41d16e178cbfdec7
+april1;april1_extra_06;Феникс первого уровня;1;0.8;;090-april1-extra-06.png;919253fca706cba72e1e1abb040f7885b9a07e77f3171b95725a1c58cc6a73b7
+april1;april1_extra_09;Жемчужный вор;1;0.8;;091-april1-extra-09.png;18d1bed11fe439fad465341f502521ca4625bc1f0ae08dc8ecef97f6312aa978
+april1;april1_extra_10;Особая примета;1;0.8;;092-april1-extra-10.png;fe0f1a9fd5e5583ddc747805da95357836439617edccb2612a4ee59141026b18
+april1;april1_extra_11;Дерзкое отражение;1;0.8;;093-april1-extra-11.png;4b892c42b2d324e2d7ddb3f356750453ab9935d49d792dca21700f9295da8ac8
+easter;easter_dawn;Пасхальный звон;0;0.8;;094-easter-main-01.webp;d3aa02503361d854ec8afcf9c4dd16e1b2218f306a73d906ad5f46ab4c1912ae
+easter;easter_square;Погоня за писанкой;0;0.8;;095-easter-main-02.webp;2c9d1f27c54a155da56d9ecb10bba504dfe56be29820cefcc6ca3bdde4bd3168
+easter;easter_rabbit;Кролик на арене;0;0.8;;096-easter-main-03.webp;287d5e4e7d3a19b9655f2f62b12e13c3d1da56a3cc37f0ee0a9c785804426c9f
+easter;easter_pysanka;Пасхальная роспись;0;0.8;;097-easter-main-04.png;6c76b21365c53e23b80a16e6249edd53f274e2a1d339790cbcf4b23b65f3a600
+easter;easter_main_05;Битва крашенок;0;0.8;;098-easter-main-05.png;bb135b961d31291386a42c1ec3fcd05d28a6c803c3382fba7c5e8c5c0e53f0c8
+easter;easter_main_06;Вот так поднялся!;0;0.8;;099-easter-main-06.png;6ee1e485a5ecdb0ffc3fdb3f0c00f571e406cdb8f32a68fb4b42a33e0005786c
+easter;easter_mist;Подарок пасхального кролика;1;0.8;;100-easter-extra-01.webp;086a4098e168465e109e539e3af8c75af757714b3ec525d4fa75baf5e4752505
+easter;easter_phoenix;Рождение Феникса;1;0.8;;101-easter-extra-02.webp;d9aed6fc0085c853c007500cd1c7e1ee87364edf18f77bf367f6446a5b62ee7b
+easter;easter_ziyat;Сокровище прилива;1;0.8;;102-easter-extra-03.png;035e5d8a43a63b3b7656aba9d3940420be495452bf5a3d3ed2c8fddb0df56605
+easter;easter_extra_04;Краски Боевой улицы;1;0.8;;103-easter-extra-04.png;d304adeec605e0ef9a0356baca54bc0a1168989398f038db3141009d86225085
+easter;easter_extra_05;Синяя краска Заброшенного храма;1;0.8;;104-easter-extra-05.png;f2f169e2e29be383b8d7d813217754a53015ce286aeb03558e47faf79c21eaac
+easter;easter_extra_06;Обливной понедельник;1;0.8;;105-easter-extra-06.png;a7e13cdfe9b17f8fb6aa3bb1dc9c0a9cb2b7d97f85aedd7d66d342123b2535db

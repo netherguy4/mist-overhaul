@@ -7,6 +7,7 @@
 такой вариант хуже: генератор перерисовывает детали, и середина заметно
 расходится с нетронутыми краями.
 """
+import csv
 import hashlib
 import json
 import re
@@ -55,132 +56,44 @@ REGULAR_SCREEN = '#preloader:not([class*="pbg_"])'
 LOADING_SEASONS = {
     "new_year": {
         "selector": "#preloader.pbg_new_year",
-        "screens": {
-            "guardians": {"title": "Дед Мороз и Снегурочка", "anchor": 0.55, "fade": False},
-            "counter": {"title": "Новогодний прилавок", "anchor": 0.77, "fade": False},
-            "months": {"title": "Зимние месяцы", "anchor": 0.82, "fade": False},
-            "carnival": {"title": "Карнавальный бой", "anchor": 0.76, "fade": False},
-            "baubles": {"title": "Снежки у ёлки", "anchor": 0.78, "fade": False},
-            "revellers": {"title": "Гуляка на арене", "anchor": 0.82, "fade": False},
-            "ice_hall": {"title": "Ледяной чертог", "anchor": 0.65, "fade": True},
-            "town": {"title": "Кот на подоконнике", "anchor": 0.72, "fade": False},
-            "snow_market": {"title": "Снегурочка на площади", "anchor": 0.82, "fade": False,
-                            "explicit": True},
-            "snow_hall": {"title": "Снегурочка на карнавале", "anchor": 0.84, "fade": False,
-                          "explicit": True},
-            "snow_gate": {"title": "Огни Белонга", "anchor": 0.82, "fade": False, "explicit": True},
-        },
     },
     "regular": {
         "selector": REGULAR_SCREEN,
-        "screens": {
-            "trio": {"title": "Троица", "anchor": 0.6, "fade": False},
-            "belong": {"title": "Новый Белонг", "anchor": 0.76, "fade": False},
-            "arena": {"title": "Призыв Тени", "anchor": 0.78, "fade": False},
-            "war": {"title": "Война Гордыни", "anchor": 0.74, "fade": False},
-            "tunnel": {"title": "Забытый тоннель", "anchor": 0.81, "fade": False},
-            "caravan": {"title": "Караван", "anchor": 0.82, "fade": False},
-            "inn": {"title": "Таверна Белонга", "anchor": 0.81, "fade": False},
-            "ark": {"title": "Ковчег Созидания", "anchor": 0.8, "fade": False},
-            "mist_scout": {"title": "Разведчица Ордена Тумана", "anchor": 0.82, "fade": False,
-                           "explicit": True},
-            "phoenix_warrior": {"title": "Воительница Феникса", "anchor": 0.82, "fade": False,
-                                "explicit": True},
-            "ziyat_corsair": {"title": "Корсарка Зията", "anchor": 0.84, "fade": False,
-                              "explicit": True},
-        },
     },
     "halloween": {
         "selector": REGULAR_SCREEN,
         "title": "Хэллоуин",
         "from": "10-30",
         "to": "11-01",
-        "screens": {
-            "halloween_trio": {"title": "Проклятая Троица", "anchor": 0.8, "fade": "top"},
-            "halloween_bell": {"title": "Полночь в Белонге", "anchor": 0.8, "fade": False},
-            "halloween_shadows": {"title": "Восстание Теней", "anchor": 0.8, "fade": False},
-            "halloween_tunnel": {"title": "Проклятие кристалла", "anchor": 0.8, "fade": False},
-            "halloween_inn": {"title": "Пир призраков", "anchor": 0.82, "fade": False},
-            "halloween_caravan": {"title": "Призрачный караван", "anchor": 0.8, "fade": False},
-            "halloween_witch": {"title": "Ведьма Ордена Тумана", "anchor": 0.8, "fade": False, "explicit": True},
-            "halloween_vampire": {"title": "Вампирша Зията", "anchor": 0.8, "fade": "top", "explicit": True},
-            "halloween_demon": {"title": "Демонесса Феникса", "anchor": 0.8, "fade": False, "explicit": True},
-        },
     },
     "birthday": {
         "selector": REGULAR_SCREEN,
         "title": "День рождения Mist",
         "from": "07-16",
         "to": "07-18",
-        "screens": {
-            "birthday_trio": {"title": "Праздничная Троица", "anchor": 0.8, "fade": False},
-            "birthday_bell": {"title": "Первый звон", "anchor": 0.8, "fade": False},
-            "birthday_peace": {"title": "Союз четырёх городов", "anchor": 0.8, "fade": False},
-            "birthday_champion": {"title": "Чемпион Белонга", "anchor": 0.8, "fade": False},
-            "birthday_feast": {"title": "Именинный торт", "anchor": 0.8, "fade": False},
-            "birthday_salute": {"title": "Возрождение Феникса", "anchor": 0.8, "fade": False},
-            "birthday_mist": {"title": "Маскарад Ордена Тумана", "anchor": 0.8, "fade": False, "explicit": True},
-            "birthday_ziyat": {"title": "Праздничная регата Зията", "anchor": 0.84, "fade": "top", "explicit": True},
-            "birthday_phoenix": {"title": "Огненный танец Феникса", "anchor": 0.83, "fade": False, "explicit": True},
-        },
     },
     "valentine": {
         "selector": REGULAR_SCREEN,
         "title": "День влюблённых",
         "from": "02-11",
         "to": "02-14",
-        "screens": {
-            "valentine_guardians": {"title": "Стражи клятвы", "anchor": 0.82, "fade": False},
-            "valentine_walls": {"title": "Свидание в Белонге", "anchor": 0.8, "fade": False},
-            "valentine_ball": {"title": "Бал влюблённых", "anchor": 0.8, "fade": False},
-            "valentine_rings": {"title": "Два кольца", "anchor": 0.8, "fade": False},
-            "valentine_archer": {"title": "Стрела любви", "anchor": 0.82, "fade": "top", "explicit": True},
-            "valentine_love": {"title": "Богиня любви", "anchor": 0.8, "fade": False, "explicit": True},
-            "valentine_ziyat": {"title": "Письмо из Зията", "anchor": 0.8, "fade": False, "explicit": True},
-        },
     },
     "march8": {
         "selector": REGULAR_SCREEN,
         "title": "8 Марта",
         "from": "03-08",
         "to": "03-10",
-        "screens": {
-            "march8_sisters": {"title": "Защитницы Белонга", "anchor": 0.82, "fade": False},
-            "march8_market": {"title": "Весенний рынок", "anchor": 0.8, "fade": False},
-            "march8_amalia": {"title": "Пробуждение весны", "anchor": 0.8, "fade": False},
-            "march8_artisan": {"title": "Ирис Созидания", "anchor": 0.8, "fade": False},
-            "march8_mist": {"title": "Подарок ворона", "anchor": 0.8, "fade": False, "explicit": True},
-            "march8_phoenix": {"title": "Огненные маки", "anchor": 0.8, "fade": False, "explicit": True},
-            "march8_ziyat": {"title": "Мимоза Зията", "anchor": 0.8, "fade": False, "explicit": True},
-        },
     },
     "april1": {
         "selector": REGULAR_SCREEN,
         "title": "1 апреля",
         "from": "04-01",
         "to": "04-01",
-        "screens": {
-            "april1_summon": {"title": "Ошибка призыва", "anchor": 0.8, "fade": False},
-            "april1_ladle": {"title": "Не та Тень", "anchor": 0.8, "fade": False},
-            "april1_duel": {"title": "Битва титанов", "anchor": 0.8, "fade": False},
-            "april1_ziyat": {"title": "Непотопляемая армада", "anchor": 0.88, "fade": False, "explicit": True},
-            "april1_phoenix": {"title": "Феникс средней прожарки", "anchor": 0.8, "fade": False, "explicit": True},
-            "april1_mist": {"title": "Парные сковороды +12", "anchor": 0.8, "fade": False, "explicit": True},
-        },
     },
     "easter": {
         "selector": REGULAR_SCREEN,
         "title": "Пасха",
         "easter": True,
-        "screens": {
-            "easter_dawn": {"title": "Пасхальный звон", "anchor": 0.8, "fade": False},
-            "easter_square": {"title": "Катание яиц", "anchor": 0.8, "fade": False},
-            "easter_rabbit": {"title": "Неожиданный гость", "anchor": 0.8, "fade": False},
-            "easter_pysanka": {"title": "Пасхальная роспись", "anchor": 0.8, "fade": False},
-            "easter_mist": {"title": "Подарок кролика", "anchor": 0.8, "fade": False, "explicit": True},
-            "easter_phoenix": {"title": "Рождение Феникса", "anchor": 0.8, "fade": False, "explicit": True},
-            "easter_ziyat": {"title": "Пасха в Зияте", "anchor": 0.8, "fade": False, "explicit": True},
-        },
     },
 }
 
@@ -415,7 +328,7 @@ def finalize_loading(name: str, tmp: Path):
 
 
 def build_screen(name: str, spec: dict, out: Path):
-    source = next(LOADING_SRC.glob(f"{name}.*"))
+    source = spec["source"]
     w, h = dims(source)
     image = raw(["-i", str(source), "-pix_fmt", "rgb24"], w, h, 3)[0]
     if spec["fade"]:
@@ -437,11 +350,22 @@ def build_screens(screens_spec, out: Path):
         return dict(zip(screens_spec, built_screens))
 
 
-def build_loading():
-    """Экраны загрузки: webp, миниатюра для выбора и таблица для расширения."""
+def build_loading(directory):
+    catalog = {season: {} for season in LOADING_SEASONS}
+    with (LOADING_SRC / "catalog.csv").open() as file:
+        for row in csv.DictReader(file, delimiter=";"):
+            source = directory / row["file"]
+            if hashlib.sha256(source.read_bytes()).hexdigest() != row["sha256"]:
+                raise ValueError(source)
+            screens = catalog[row["season"]]
+            key = row["key"]
+            if key in screens:
+                raise ValueError(key)
+            screens[key] = dict(source=source, title=row["title"], anchor=float(row["anchor"]),
+                                explicit=bool(int(row["explicit"])), fade=row["fade"])
     out = EXT_NPC / "loading"
     out.mkdir(parents=True, exist_ok=True)
-    seasons = {season: {**spec, "screens": build_screens(spec["screens"], out)}
+    seasons = {season: {**spec, "screens": build_screens(catalog[season], out)}
                for season, spec in LOADING_SEASONS.items()}
     tmp = out / "logo.tmp"
     run(["ffmpeg", "-v", "error", "-y", "-i", str(LOADING_SRC / "logo.png"),
@@ -478,14 +402,15 @@ def main():
     print(f"\nrules.json: {len(rules)} персонажей")
 
 
-def write_extension(names):
+def write_extension(names, directory=None):
     """Записать таблицу файлов и версию расширения, собрать архив для магазина.
 
     Версия — время сборки, поэтому растёт всегда.
     """
     version = time.strftime("%Y.%m.%d.%H%M")
     portraits = {n: {t: f"{t}/{built(asset(n), t).name}" for t in TIERS} for n in names}
-    tables = {"PORTRAIT_FILES": portraits, "LOADING": build_loading()}
+    loading = build_loading(directory) if directory else read_tables()["LOADING"]
+    tables = {"PORTRAIT_FILES": portraits, "LOADING": loading}
     (EXTENSION / "assets.js").write_text(assets_script(tables))
 
     path = EXTENSION / "manifest.json"
@@ -503,12 +428,15 @@ def pack_all(manifest, tables):
     pack_extension("mist-overhaul-firefox.zip", {**firefox, **FIREFOX}, tables)
 
 
+def read_tables():
+    script = (EXTENSION / "assets.js").read_text()
+    return {name: json.loads(table) for name, table in
+              re.findall(r"^const (\w+) = (.*?);$", script, re.S | re.M)}
+
+
 def pack_ready():
     """Собрать архивы из готовой папки extension, ничего не пересчитывая."""
-    script = (EXTENSION / "assets.js").read_text()
-    tables = {name: json.loads(table) for name, table in
-              re.findall(r"^const (\w+) = (.*?);$", script, re.S | re.M)}
-    pack_all(json.loads((EXTENSION / "manifest.json").read_text()), tables)
+    pack_all(json.loads((EXTENSION / "manifest.json").read_text()), read_tables())
 
 
 def assets_script(tables):
@@ -541,4 +469,9 @@ def pack_extension(archive_name, manifest, tables):
 
 
 if __name__ == "__main__":
-    pack_ready() if "--pack" in sys.argv else main()
+    if sys.argv[1:2] == ["--screens"]:
+        write_extension(read_tables()["PORTRAIT_FILES"], Path(sys.argv[2]))
+    elif "--pack" in sys.argv:
+        pack_ready()
+    else:
+        main()

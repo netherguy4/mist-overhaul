@@ -21,6 +21,23 @@ test('все файлы расширения на месте', () => {
   for (const file of files) assert.ok(existsSync(join(root, file)), file);
 });
 
+test('каталог совпадает с экранами, режимами показа и миниатюрами', () => {
+  const rows = readFileSync(join(root, '../Loading screens/catalog.csv'), 'utf8').trim().split('\n').slice(1);
+  const paths = new Set();
+  assert.equal(rows.length, 103);
+  for (const row of rows) {
+    const [season, key, title, explicit] = row.split(';');
+    const screen = LOADING.seasons[season].screens[key];
+    assert.equal(screen.title, title);
+    assert.equal(screen.explicit, explicit === '1');
+    for (const file of [screen.path, screen.thumb]) {
+      assert.ok(!paths.has(file), file);
+      paths.add(file);
+    }
+  }
+  assert.equal(Object.values(LOADING.seasons).flatMap(({ screens }) => Object.keys(screens)).length, rows.length);
+});
+
 test('в каждом наборе есть обычные и откровенные экраны', () => {
   for (const [season, { screens }] of Object.entries(LOADING.seasons)) {
     const kinds = new Set(Object.values(screens).map(({ explicit }) => explicit));

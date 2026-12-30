@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mist Overhaul",
-  "version": "2026.12.30.23",
+  "version": "2026.12.30.1029",
   "description": "Анимированные портреты персонажей и экраны загрузки в игре Mist",
   "icons": {
     "16": "icons/16.png",

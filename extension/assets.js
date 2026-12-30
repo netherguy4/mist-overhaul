@@ -104,7 +104,7 @@ const LOADING = {
       "selector": "#preloader.pbg_new_year",
       "screens": {
         "guardians": {
-          "title": "Дед Мороз и Снегурочка",
+          "title": "На страже зимы",
           "anchor": 0.55,
           "aspect": 1.777,
           "explicit": false,
@@ -112,15 +112,15 @@ const LOADING = {
           "thumb": "loading/guardians_thumb.e81866da.webp"
         },
         "counter": {
-          "title": "Новогодний прилавок",
+          "title": "Лавка подарков",
           "anchor": 0.77,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/counter.95850b01.webp",
-          "thumb": "loading/counter_thumb.8284e2e9.webp"
+          "path": "loading/counter.3d59668e.webp",
+          "thumb": "loading/counter_thumb.4c90bbb0.webp"
         },
         "months": {
-          "title": "Зимние месяцы",
+          "title": "Зимние Стражи",
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": false,
@@ -128,7 +128,7 @@ const LOADING = {
           "thumb": "loading/months_thumb.4aea01d1.webp"
         },
         "carnival": {
-          "title": "Карнавальный бой",
+          "title": "Ледяной карнавал",
           "anchor": 0.76,
           "aspect": 1.777,
           "explicit": false,
@@ -136,7 +136,7 @@ const LOADING = {
           "thumb": "loading/carnival_thumb.2c1a101c.webp"
         },
         "baubles": {
-          "title": "Снежки у ёлки",
+          "title": "Битва за ёлочные шары",
           "anchor": 0.78,
           "aspect": 1.777,
           "explicit": false,
@@ -144,23 +144,23 @@ const LOADING = {
           "thumb": "loading/baubles_thumb.6a446871.webp"
         },
         "revellers": {
-          "title": "Гуляка на арене",
+          "title": "Гулянье в таверне",
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/revellers.de5b248e.webp",
-          "thumb": "loading/revellers_thumb.9cc78e8f.webp"
+          "path": "loading/revellers.fb3761bf.webp",
+          "thumb": "loading/revellers_thumb.5276448d.webp"
         },
         "ice_hall": {
           "title": "Ледяной чертог",
           "anchor": 0.65,
-          "aspect": 1.339,
+          "aspect": 1.777,
           "explicit": false,
-          "path": "loading/ice_hall.967ebafb.webp",
-          "thumb": "loading/ice_hall_thumb.663c4c07.webp"
+          "path": "loading/ice_hall.edf9c501.webp",
+          "thumb": "loading/ice_hall_thumb.9603cc0d.webp"
         },
         "town": {
-          "title": "Кот на подоконнике",
+          "title": "Площадь за окном",
           "anchor": 0.72,
           "aspect": 1.777,
           "explicit": false,
@@ -168,28 +168,52 @@ const LOADING = {
           "thumb": "loading/town_thumb.e90e95d9.webp"
         },
         "snow_market": {
-          "title": "Снегурочка на площади",
+          "title": "Чары у зимнего источника",
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/snow_market.a1fcb8ba.webp",
-          "thumb": "loading/snow_market_thumb.485a4cfe.webp"
+          "path": "loading/snow_market.184229fe.webp",
+          "thumb": "loading/snow_market_thumb.a343916e.webp"
         },
         "snow_hall": {
-          "title": "Снегурочка на карнавале",
+          "title": "Маска ледяного карнавала",
           "anchor": 0.84,
           "aspect": 1.776,
           "explicit": true,
-          "path": "loading/snow_hall.19fa84e8.webp",
-          "thumb": "loading/snow_hall_thumb.95c0ffb9.webp"
+          "path": "loading/snow_hall.40c2e56d.webp",
+          "thumb": "loading/snow_hall_thumb.030aed12.webp"
         },
         "snow_gate": {
-          "title": "Огни Белонга",
+          "title": "Фонарь Снегурочки",
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": true,
           "path": "loading/snow_gate.016cafed.webp",
           "thumb": "loading/snow_gate_thumb.bd16ad10.webp"
+        },
+        "new_year_extra_04": {
+          "title": "Снежная дуэль",
+          "anchor": 0.8,
+          "aspect": 1.776,
+          "explicit": true,
+          "path": "loading/new_year_extra_04.ec3884fc.webp",
+          "thumb": "loading/new_year_extra_04_thumb.b0d47280.webp"
+        },
+        "new_year_extra_05": {
+          "title": "Звезда над Белонгом",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/new_year_extra_05.9689089c.webp",
+          "thumb": "loading/new_year_extra_05_thumb.24bb313a.webp"
+        },
+        "new_year_extra_06": {
+          "title": "Под северным сиянием",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/new_year_extra_06.f0fb2705.webp",
+          "thumb": "loading/new_year_extra_06_thumb.7e51bd65.webp"
         }
       }
     },
@@ -199,10 +223,10 @@ const LOADING = {
         "trio": {
           "title": "Троица",
           "anchor": 0.6,
-          "aspect": 1.333,
+          "aspect": 1.777,
           "explicit": false,
-          "path": "loading/trio.ff52a2f3.webp",
-          "thumb": "loading/trio_thumb.a9a6bf95.webp"
+          "path": "loading/trio.8a16bf10.webp",
+          "thumb": "loading/trio_thumb.c5476b6e.webp"
         },
         "belong": {
           "title": "Новый Белонг",
@@ -213,7 +237,7 @@ const LOADING = {
           "thumb": "loading/belong_thumb.ebd48a79.webp"
         },
         "arena": {
-          "title": "Призыв Тени",
+          "title": "Замок Поединков",
           "anchor": 0.78,
           "aspect": 1.777,
           "explicit": false,
@@ -225,24 +249,24 @@ const LOADING = {
           "anchor": 0.74,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/war.15f4f2dd.webp",
-          "thumb": "loading/war_thumb.d10f7318.webp"
+          "path": "loading/war.a864f386.webp",
+          "thumb": "loading/war_thumb.b6f352a9.webp"
         },
         "tunnel": {
           "title": "Забытый тоннель",
           "anchor": 0.81,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/tunnel.09051c90.webp",
-          "thumb": "loading/tunnel_thumb.10b857df.webp"
+          "path": "loading/tunnel.35063331.webp",
+          "thumb": "loading/tunnel_thumb.69e781c8.webp"
         },
         "caravan": {
           "title": "Караван",
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/caravan.e2d0adbc.webp",
-          "thumb": "loading/caravan_thumb.59efe238.webp"
+          "path": "loading/caravan.009b7bc5.webp",
+          "thumb": "loading/caravan_thumb.d7ced76e.webp"
         },
         "inn": {
           "title": "Таверна Белонга",
@@ -252,13 +276,13 @@ const LOADING = {
           "path": "loading/inn.64e7d840.webp",
           "thumb": "loading/inn_thumb.6512fda2.webp"
         },
-        "ark": {
-          "title": "Ковчег Созидания",
+        "regular_main_08": {
+          "title": "Опасный клёв",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/ark.09c5dbcd.webp",
-          "thumb": "loading/ark_thumb.4a0dc9a5.webp"
+          "path": "loading/regular_main_08.79f7f569.webp",
+          "thumb": "loading/regular_main_08_thumb.26f8f96e.webp"
         },
         "mist_scout": {
           "title": "Разведчица Ордена Тумана",
@@ -269,7 +293,7 @@ const LOADING = {
           "thumb": "loading/mist_scout_thumb.80a1aea0.webp"
         },
         "phoenix_warrior": {
-          "title": "Воительница Феникса",
+          "title": "Воительница Ордена Феникса",
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": true,
@@ -283,6 +307,54 @@ const LOADING = {
           "explicit": true,
           "path": "loading/ziyat_corsair.e6133c1a.webp",
           "thumb": "loading/ziyat_corsair_thumb.37217d89.webp"
+        },
+        "regular_extra_04": {
+          "title": "Жемчужина Зията",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/regular_extra_04.905850c8.webp",
+          "thumb": "loading/regular_extra_04_thumb.8a68c8ca.webp"
+        },
+        "regular_extra_05": {
+          "title": "Соколица Авалона",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/regular_extra_05.363ade29.webp",
+          "thumb": "loading/regular_extra_05_thumb.4a29d301.webp"
+        },
+        "regular_extra_06": {
+          "title": "Танцовщица Силура",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/regular_extra_06.7139ffdd.webp",
+          "thumb": "loading/regular_extra_06_thumb.986c2c04.webp"
+        },
+        "regular_extra_07": {
+          "title": "Контрабандистка",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/regular_extra_07.e392f013.webp",
+          "thumb": "loading/regular_extra_07_thumb.911cdb53.webp"
+        },
+        "regular_extra_08": {
+          "title": "Госпожа Толедо",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/regular_extra_08.18744865.webp",
+          "thumb": "loading/regular_extra_08_thumb.e12cf5cd.webp"
+        },
+        "regular_extra_09": {
+          "title": "Ночной дозор",
+          "anchor": 0.8,
+          "aspect": 1.775,
+          "explicit": true,
+          "path": "loading/regular_extra_09.25d54727.webp",
+          "thumb": "loading/regular_extra_09_thumb.0529753b.webp"
         }
       }
     },
@@ -297,11 +369,11 @@ const LOADING = {
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/halloween_trio.fc44c111.webp",
-          "thumb": "loading/halloween_trio_thumb.10803f77.webp"
+          "path": "loading/halloween_trio.18614834.webp",
+          "thumb": "loading/halloween_trio_thumb.521778b2.webp"
         },
         "halloween_bell": {
-          "title": "Полночь в Белонге",
+          "title": "Полуночный звон",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
@@ -313,11 +385,11 @@ const LOADING = {
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/halloween_shadows.99070cc0.webp",
-          "thumb": "loading/halloween_shadows_thumb.f5bd3b8c.webp"
+          "path": "loading/halloween_shadows.60d8358a.webp",
+          "thumb": "loading/halloween_shadows_thumb.ab29d263.webp"
         },
         "halloween_tunnel": {
-          "title": "Проклятие кристалла",
+          "title": "Глаз в кристалле",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
@@ -329,16 +401,16 @@ const LOADING = {
           "anchor": 0.82,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/halloween_inn.53bcd372.webp",
-          "thumb": "loading/halloween_inn_thumb.bc4ebc1b.webp"
+          "path": "loading/halloween_inn.d3e21fca.webp",
+          "thumb": "loading/halloween_inn_thumb.d4db3a38.webp"
         },
         "halloween_caravan": {
           "title": "Призрачный караван",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/halloween_caravan.27e1eeaa.webp",
-          "thumb": "loading/halloween_caravan_thumb.8bd7aae1.webp"
+          "path": "loading/halloween_caravan.8281c2ba.webp",
+          "thumb": "loading/halloween_caravan_thumb.1107e4b2.webp"
         },
         "halloween_witch": {
           "title": "Ведьма Ордена Тумана",
@@ -353,8 +425,8 @@ const LOADING = {
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/halloween_vampire.e9db049d.webp",
-          "thumb": "loading/halloween_vampire_thumb.f0480e62.webp"
+          "path": "loading/halloween_vampire.9741e553.webp",
+          "thumb": "loading/halloween_vampire_thumb.336706d7.webp"
         },
         "halloween_demon": {
           "title": "Демонесса Феникса",
@@ -363,6 +435,30 @@ const LOADING = {
           "explicit": true,
           "path": "loading/halloween_demon.1c3aa166.webp",
           "thumb": "loading/halloween_demon_thumb.1512387e.webp"
+        },
+        "halloween_extra_04": {
+          "title": "Мотыльки из склепа",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/halloween_extra_04.7c4692f3.webp",
+          "thumb": "loading/halloween_extra_04_thumb.e87eeb6e.webp"
+        },
+        "halloween_extra_05": {
+          "title": "Полуночный вальс",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/halloween_extra_05.9017d7e6.webp",
+          "thumb": "loading/halloween_extra_05_thumb.bd1f08c9.webp"
+        },
+        "halloween_extra_06": {
+          "title": "Пробуждение пугала",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/halloween_extra_06.6660602b.webp",
+          "thumb": "loading/halloween_extra_06_thumb.6e9232c2.webp"
         }
       }
     },
@@ -373,15 +469,15 @@ const LOADING = {
       "to": "07-18",
       "screens": {
         "birthday_trio": {
-          "title": "Праздничная Троица",
+          "title": "Троица на празднике",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/birthday_trio.5bfa5685.webp",
-          "thumb": "loading/birthday_trio_thumb.0cea944a.webp"
+          "path": "loading/birthday_trio.e37ae9f7.webp",
+          "thumb": "loading/birthday_trio_thumb.00566b33.webp"
         },
         "birthday_bell": {
-          "title": "Первый звон",
+          "title": "Первый удар колокола",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
@@ -389,7 +485,7 @@ const LOADING = {
           "thumb": "loading/birthday_bell_thumb.a14526a0.webp"
         },
         "birthday_peace": {
-          "title": "Союз четырёх городов",
+          "title": "Единство четырёх городов",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
@@ -401,16 +497,16 @@ const LOADING = {
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/birthday_champion.d033b3a4.webp",
-          "thumb": "loading/birthday_champion_thumb.192b46b9.webp"
+          "path": "loading/birthday_champion.78af9229.webp",
+          "thumb": "loading/birthday_champion_thumb.957671db.webp"
         },
         "birthday_feast": {
-          "title": "Именинный торт",
+          "title": "Торт в честь Белонга",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/birthday_feast.9dddd5b6.webp",
-          "thumb": "loading/birthday_feast_thumb.c2fa5c62.webp"
+          "path": "loading/birthday_feast.4f90f344.webp",
+          "thumb": "loading/birthday_feast_thumb.8931be82.webp"
         },
         "birthday_salute": {
           "title": "Возрождение Феникса",
@@ -421,28 +517,52 @@ const LOADING = {
           "thumb": "loading/birthday_salute_thumb.6ce6bd2d.webp"
         },
         "birthday_mist": {
-          "title": "Маскарад Ордена Тумана",
+          "title": "За маской",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/birthday_mist.75d120b2.webp",
-          "thumb": "loading/birthday_mist_thumb.5bbd9f23.webp"
+          "path": "loading/birthday_mist.e516c482.webp",
+          "thumb": "loading/birthday_mist_thumb.f003d382.webp"
         },
         "birthday_ziyat": {
-          "title": "Праздничная регата Зията",
+          "title": "Регата Зията",
           "anchor": 0.84,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/birthday_ziyat.138d1eff.webp",
-          "thumb": "loading/birthday_ziyat_thumb.ac750344.webp"
+          "path": "loading/birthday_ziyat.32c03726.webp",
+          "thumb": "loading/birthday_ziyat_thumb.6cd0f766.webp"
         },
         "birthday_phoenix": {
-          "title": "Огненный танец Феникса",
+          "title": "Огни Белонга",
           "anchor": 0.83,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/birthday_phoenix.2d11dbce.webp",
-          "thumb": "loading/birthday_phoenix_thumb.71011f2e.webp"
+          "path": "loading/birthday_phoenix.479d9b43.webp",
+          "thumb": "loading/birthday_phoenix_thumb.32f2aeea.webp"
+        },
+        "birthday_extra_04": {
+          "title": "Похититель ленты",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/birthday_extra_04.16bd9f8f.webp",
+          "thumb": "loading/birthday_extra_04_thumb.97879341.webp"
+        },
+        "birthday_extra_05": {
+          "title": "Первая кружка",
+          "anchor": 0.8,
+          "aspect": 1.778,
+          "explicit": true,
+          "path": "loading/birthday_extra_05.59f8af9a.webp",
+          "thumb": "loading/birthday_extra_05_thumb.1a9c257a.webp"
+        },
+        "birthday_extra_06": {
+          "title": "Солнце Белонга",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/birthday_extra_06.f3f05d8a.webp",
+          "thumb": "loading/birthday_extra_06_thumb.964dec80.webp"
         }
       }
     },
@@ -477,28 +597,44 @@ const LOADING = {
           "thumb": "loading/valentine_ball_thumb.999aa101.webp"
         },
         "valentine_rings": {
-          "title": "Два кольца",
+          "title": "Сквозь обручальное кольцо",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
           "path": "loading/valentine_rings.fbb6d854.webp",
           "thumb": "loading/valentine_rings_thumb.115a7854.webp"
         },
+        "valentine_main_05": {
+          "title": "Сердце кузницы",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/valentine_main_05.20424eb9.webp",
+          "thumb": "loading/valentine_main_05_thumb.696f5f3a.webp"
+        },
+        "valentine_main_06": {
+          "title": "Следы на снегу",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/valentine_main_06.22de73fa.webp",
+          "thumb": "loading/valentine_main_06_thumb.a304c66c.webp"
+        },
         "valentine_archer": {
           "title": "Стрела любви",
           "anchor": 0.82,
-          "aspect": 1.777,
+          "aspect": 1.776,
           "explicit": true,
-          "path": "loading/valentine_archer.2e557174.webp",
-          "thumb": "loading/valentine_archer_thumb.0fdc9804.webp"
+          "path": "loading/valentine_archer.3daae0da.webp",
+          "thumb": "loading/valentine_archer_thumb.2871ab62.webp"
         },
         "valentine_love": {
-          "title": "Богиня любви",
+          "title": "Лодка в лепестках роз",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/valentine_love.b77b4ccf.webp",
-          "thumb": "loading/valentine_love_thumb.8227f8c5.webp"
+          "path": "loading/valentine_love.1ccc5b4f.webp",
+          "thumb": "loading/valentine_love_thumb.2f67abbe.webp"
         },
         "valentine_ziyat": {
           "title": "Письмо из Зията",
@@ -507,6 +643,30 @@ const LOADING = {
           "explicit": true,
           "path": "loading/valentine_ziyat.b50f1f02.webp",
           "thumb": "loading/valentine_ziyat_thumb.c60726d4.webp"
+        },
+        "valentine_extra_04": {
+          "title": "Партия на поцелуй",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/valentine_extra_04.2c003616.webp",
+          "thumb": "loading/valentine_extra_04_thumb.a1da95e4.webp"
+        },
+        "valentine_extra_05": {
+          "title": "Серенада в Белонге",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/valentine_extra_05.d8d56a62.webp",
+          "thumb": "loading/valentine_extra_05_thumb.1f3a7abc.webp"
+        },
+        "valentine_extra_06": {
+          "title": "Жмурки в саду",
+          "anchor": 0.8,
+          "aspect": 1.778,
+          "explicit": true,
+          "path": "loading/valentine_extra_06.5abfcb70.webp",
+          "thumb": "loading/valentine_extra_06_thumb.067a0212.webp"
         }
       }
     },
@@ -517,12 +677,12 @@ const LOADING = {
       "to": "03-10",
       "screens": {
         "march8_sisters": {
-          "title": "Защитницы Белонга",
+          "title": "После поединка",
           "anchor": 0.82,
-          "aspect": 1.777,
+          "aspect": 1.778,
           "explicit": false,
-          "path": "loading/march8_sisters.97f3b28e.webp",
-          "thumb": "loading/march8_sisters_thumb.68d1d02b.webp"
+          "path": "loading/march8_sisters.68e3ea30.webp",
+          "thumb": "loading/march8_sisters_thumb.92f37ff8.webp"
         },
         "march8_market": {
           "title": "Весенний рынок",
@@ -533,12 +693,12 @@ const LOADING = {
           "thumb": "loading/march8_market_thumb.4f18e638.webp"
         },
         "march8_amalia": {
-          "title": "Пробуждение весны",
+          "title": "Пробуждение Амалии",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/march8_amalia.8bc2a27f.webp",
-          "thumb": "loading/march8_amalia_thumb.cebbc85a.webp"
+          "path": "loading/march8_amalia.41b7d739.webp",
+          "thumb": "loading/march8_amalia_thumb.f7beef07.webp"
         },
         "march8_artisan": {
           "title": "Ирис Созидания",
@@ -548,21 +708,37 @@ const LOADING = {
           "path": "loading/march8_artisan.bc526615.webp",
           "thumb": "loading/march8_artisan_thumb.06b007ce.webp"
         },
+        "march8_main_05": {
+          "title": "Хрустальные тюльпаны",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/march8_main_05.cd81c424.webp",
+          "thumb": "loading/march8_main_05_thumb.f7d54427.webp"
+        },
+        "march8_main_06": {
+          "title": "Фонтан Белонга",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/march8_main_06.3eabdde9.webp",
+          "thumb": "loading/march8_main_06_thumb.1be4dd78.webp"
+        },
         "march8_mist": {
           "title": "Подарок ворона",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/march8_mist.db01fb85.webp",
-          "thumb": "loading/march8_mist_thumb.f0179d11.webp"
+          "path": "loading/march8_mist.5d7a4462.webp",
+          "thumb": "loading/march8_mist_thumb.73c62ccf.webp"
         },
         "march8_phoenix": {
-          "title": "Огненные маки",
+          "title": "Венок для боевого коня",
           "anchor": 0.8,
-          "aspect": 1.777,
+          "aspect": 1.778,
           "explicit": true,
-          "path": "loading/march8_phoenix.40b46356.webp",
-          "thumb": "loading/march8_phoenix_thumb.ba0ab479.webp"
+          "path": "loading/march8_phoenix.161a6ccb.webp",
+          "thumb": "loading/march8_phoenix_thumb.685566b3.webp"
         },
         "march8_ziyat": {
           "title": "Мимоза Зията",
@@ -571,6 +747,30 @@ const LOADING = {
           "explicit": true,
           "path": "loading/march8_ziyat.eb38f844.webp",
           "thumb": "loading/march8_ziyat_thumb.dff8ff39.webp"
+        },
+        "march8_extra_04": {
+          "title": "Аромат первой сирени",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/march8_extra_04.de141b3c.webp",
+          "thumb": "loading/march8_extra_04_thumb.f8a95192.webp"
+        },
+        "march8_extra_05": {
+          "title": "Цветы для победительницы",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/march8_extra_05.e3e55bb2.webp",
+          "thumb": "loading/march8_extra_05_thumb.9988047d.webp"
+        },
+        "march8_extra_06": {
+          "title": "Качели над Белонгом",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/march8_extra_06.203f8abd.webp",
+          "thumb": "loading/march8_extra_06_thumb.be02368a.webp"
         }
       }
     },
@@ -585,48 +785,96 @@ const LOADING = {
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/april1_summon.8cec3242.webp",
-          "thumb": "loading/april1_summon_thumb.b7a12a74.webp"
+          "path": "loading/april1_summon.75101bd1.webp",
+          "thumb": "loading/april1_summon_thumb.ab62688e.webp"
         },
         "april1_ladle": {
           "title": "Не та Тень",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/april1_ladle.8b97b4b7.webp",
-          "thumb": "loading/april1_ladle_thumb.634edd25.webp"
+          "path": "loading/april1_ladle.2b961a4e.webp",
+          "thumb": "loading/april1_ladle_thumb.63103b58.webp"
         },
         "april1_duel": {
-          "title": "Битва титанов",
+          "title": "Хлеб против рыбы",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
           "path": "loading/april1_duel.f0a43264.webp",
           "thumb": "loading/april1_duel_thumb.6855713c.webp"
         },
-        "april1_ziyat": {
-          "title": "Непотопляемая армада",
-          "anchor": 0.88,
+        "april1_main_04": {
+          "title": "Поединок на подушках",
+          "anchor": 0.8,
           "aspect": 1.777,
-          "explicit": true,
-          "path": "loading/april1_ziyat.f900c3a3.webp",
-          "thumb": "loading/april1_ziyat_thumb.16762cc0.webp"
+          "explicit": false,
+          "path": "loading/april1_main_04.5fe47173.webp",
+          "thumb": "loading/april1_main_04_thumb.ef110086.webp"
         },
-        "april1_phoenix": {
-          "title": "Феникс средней прожарки",
+        "april1_main_05": {
+          "title": "Гроза караванов",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/april1_main_05.b9c7e135.webp",
+          "thumb": "loading/april1_main_05_thumb.a75788df.webp"
+        },
+        "april1_main_06": {
+          "title": "Хозяин арсенала",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/april1_main_06.d7e21d04.webp",
+          "thumb": "loading/april1_main_06_thumb.07724bb4.webp"
+        },
+        "april1_extra_01": {
+          "title": "Его Пушистое Величество",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/april1_phoenix.99c851fa.webp",
-          "thumb": "loading/april1_phoenix_thumb.320d71aa.webp"
+          "path": "loading/april1_extra_01.1528d98f.webp",
+          "thumb": "loading/april1_extra_01_thumb.46ff6baa.webp"
         },
-        "april1_mist": {
-          "title": "Парные сковороды +12",
+        "april1_extra_05": {
+          "title": "Скрытность Ордена Тумана",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/april1_mist.4fc190bd.webp",
-          "thumb": "loading/april1_mist_thumb.4d438db8.webp"
+          "path": "loading/april1_extra_05.554cd6e5.webp",
+          "thumb": "loading/april1_extra_05_thumb.a2be90ea.webp"
+        },
+        "april1_extra_06": {
+          "title": "Феникс первого уровня",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/april1_extra_06.4589aaff.webp",
+          "thumb": "loading/april1_extra_06_thumb.aa68eb55.webp"
+        },
+        "april1_extra_09": {
+          "title": "Жемчужный вор",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/april1_extra_09.72c46219.webp",
+          "thumb": "loading/april1_extra_09_thumb.56cfc509.webp"
+        },
+        "april1_extra_10": {
+          "title": "Особая примета",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/april1_extra_10.453c7c63.webp",
+          "thumb": "loading/april1_extra_10_thumb.f906fade.webp"
+        },
+        "april1_extra_11": {
+          "title": "Дерзкое отражение",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/april1_extra_11.31215ec6.webp",
+          "thumb": "loading/april1_extra_11_thumb.d108b211.webp"
         }
       }
     },
@@ -644,7 +892,7 @@ const LOADING = {
           "thumb": "loading/easter_dawn_thumb.2d01eee0.webp"
         },
         "easter_square": {
-          "title": "Катание яиц",
+          "title": "Погоня за писанкой",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
@@ -652,7 +900,7 @@ const LOADING = {
           "thumb": "loading/easter_square_thumb.76fb49e0.webp"
         },
         "easter_rabbit": {
-          "title": "Неожиданный гость",
+          "title": "Кролик на арене",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
@@ -664,11 +912,27 @@ const LOADING = {
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": false,
-          "path": "loading/easter_pysanka.75600d8e.webp",
-          "thumb": "loading/easter_pysanka_thumb.791f2447.webp"
+          "path": "loading/easter_pysanka.d9841dba.webp",
+          "thumb": "loading/easter_pysanka_thumb.cb963bb4.webp"
+        },
+        "easter_main_05": {
+          "title": "Битва крашенок",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/easter_main_05.783f3734.webp",
+          "thumb": "loading/easter_main_05_thumb.6eeecf13.webp"
+        },
+        "easter_main_06": {
+          "title": "Вот так поднялся!",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": false,
+          "path": "loading/easter_main_06.1ab73c79.webp",
+          "thumb": "loading/easter_main_06_thumb.363baf66.webp"
         },
         "easter_mist": {
-          "title": "Подарок кролика",
+          "title": "Подарок пасхального кролика",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
@@ -684,12 +948,36 @@ const LOADING = {
           "thumb": "loading/easter_phoenix_thumb.a35435d9.webp"
         },
         "easter_ziyat": {
-          "title": "Пасха в Зияте",
+          "title": "Сокровище прилива",
           "anchor": 0.8,
           "aspect": 1.777,
           "explicit": true,
-          "path": "loading/easter_ziyat.39e0934a.webp",
-          "thumb": "loading/easter_ziyat_thumb.09e193c1.webp"
+          "path": "loading/easter_ziyat.d606bad3.webp",
+          "thumb": "loading/easter_ziyat_thumb.dffcece2.webp"
+        },
+        "easter_extra_04": {
+          "title": "Краски Боевой улицы",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/easter_extra_04.a9a4e7b6.webp",
+          "thumb": "loading/easter_extra_04_thumb.f8056104.webp"
+        },
+        "easter_extra_05": {
+          "title": "Синяя краска Заброшенного храма",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/easter_extra_05.a268133e.webp",
+          "thumb": "loading/easter_extra_05_thumb.40e7c5c9.webp"
+        },
+        "easter_extra_06": {
+          "title": "Обливной понедельник",
+          "anchor": 0.8,
+          "aspect": 1.777,
+          "explicit": true,
+          "path": "loading/easter_extra_06.acd68232.webp",
+          "thumb": "loading/easter_extra_06_thumb.6c0625c2.webp"
         }
       }
     }
